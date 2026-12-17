@@ -52,7 +52,6 @@ export function body(base) {
         </ul>
         <ul class="profile-links">
           <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <span class="rail-location">Amsterdam, NL</span>
@@ -135,18 +134,14 @@ export function body(base) {
             <div>
               <p>I have an MSc in Brain &amp; Cognition from Erasmus University Rotterdam and worked as a neuropsychology research assistant at AMC Amsterdam. My research involved experimental design, programming tasks and analysing data.</p>
               <p>I’ve taught Dutch as a second language, coached job seekers and co-developed an online DJ course with more than 70 video lessons. Teaching has given me practice in breaking technical material down and adapting it to what people already know.</p>
+              <div class="contact-links" id="contact">
+                <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
+                <a href="https://www.linkedin.com/in/naviddiv/">LinkedIn <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </div>
-        </section>
-
-        <footer class="contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Get in touch</h2>
-          <div class="contact-links">
-            <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
-            <a href="https://www.linkedin.com/in/naviddiv/">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
           <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        </footer>
+        </section>
       </div>
     </main>
     <dialog class="image-dialog" aria-label="Enlarged project image">
