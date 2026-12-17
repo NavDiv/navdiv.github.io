@@ -1,59 +1,36 @@
-const duration = 14;
-const sampleRate = 22_050;
-const twoPi = 2 * Math.PI;
-const beatLength = 60 / 118;
-const startingOffset = 0;
-const straightBeats = Array.from({ length: 28 }, (_, index) => .24 + beatLength * index);
-const dynamicBeats = [.24];
-for (let index = 1; index < straightBeats.length; index += 1) {
-  dynamicBeats.push(dynamicBeats[index - 1] + beatLength + .052 * Math.sin(index * .63));
+import {rbColor,indexWave,drawSampleColumns} from './prepdeck-wave.js';
+const duration=14, sampleRate=44100, twoPi=2*Math.PI, startingOffset=0;
+const tracks=[
+ {name:'Loose Signals',genre:'Live-style jazz',bpm:108,variation:.085,kind:'jazz'},
+ {name:'Night Transit',genre:'Electronic',bpm:124,variation:0,kind:'house'},
+ {name:'Broken Circuit',genre:'Breakbeat',bpm:136,variation:.045,kind:'break'}
+];
+function makeTrack(track){
+ const period=60/track.bpm, dynamicBeats=[.24];
+ for(let i=1;i<40;i++){const t=dynamicBeats[i-1]+period+track.variation*Math.sin(i*.47);if(t>=duration-.08)break;dynamicBeats.push(t);}
+ const straightBeats=Array.from({length:Math.ceil(duration/period)},(_,i)=>.24+i*period).filter(t=>t<duration);
+ const samples=new Float32Array(sampleRate*duration);
+ const bands=Array.from({length:3},()=>new Float32Array(samples.length));
+ let seed=8123;
+ const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;};
+ function hit(start,length,band,fn){let first=Math.round(start*sampleRate);for(let i=first;i<Math.min(samples.length,first+Math.round(length*sampleRate));i++){let v=fn((i-first)/sampleRate);bands[band][i]+=v;samples[i]+=v;}}
+ dynamicBeats.forEach((start,i)=>{
+ const step=(dynamicBeats[i+1]??start+period)-start;
+ const jazz=track.kind==='jazz', broken=track.kind==='break';
+ const note=[55,65.4,73.4,49][Math.floor(i/2)%4];
+ hit(start,.19,0,t=>(jazz?.40:.72)*Math.sin(twoPi*(53*t+1.5*(1-Math.exp(-t*40))))*Math.exp(-t*22));
+ hit(start,.34,0,t=>.26*Math.sin(twoPi*note*t)*Math.min(1,t*200)*Math.exp(-t*8));
+ hit(start+.018,.30,1,t=>(jazz?.36:.20)*(Math.sin(twoPi*note*5*t)+.55*Math.sin(twoPi*note*8*t)+.3*Math.sin(twoPi*note*12*t))*Math.min(1,t*100)*Math.exp(-t*9));
+ if(i%2===1)hit(start,.14,1,t=>.35*(noise()*.5+Math.sin(twoPi*185*t))*Math.exp(-t*27));
+ hit(start+step*(jazz?2/3:.5),.12,2,t=>.34*noise()*Math.sin(twoPi*6400*t)*Math.exp(-t*35));
+ if(broken)hit(start+step*.75,.08,2,t=>.22*noise()*Math.exp(-t*55));
+ });
+ for(let i=0;i<samples.length;i++)samples[i]=Math.tanh(samples[i]);
+ const fps=150,n=Math.ceil(duration*fps),detail=Array.from({length:n},()=>[0,0,0]);
+ for(let i=0;i<samples.length;i++){const f=detail[Math.floor(i*fps/sampleRate)];for(let b=0;b<3;b++)f[b]=Math.max(f[b],Math.abs(bands[b][i]));}
+ const buffer={numberOfChannels:1,length:samples.length,sampleRate,getChannelData:()=>samples};
+ return {samples,detail,fps,index:indexWave(buffer),dynamicBeats,straightBeats};
 }
-
-function makeAudio() {
-  const samples = new Float32Array(sampleRate * duration);
-  let seed = 16919;
-  const noise = () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 0x80000000 - 1;
-  };
-
-  function addHit(start, length, render) {
-    const first = Math.round(start * sampleRate);
-    const end = Math.min(samples.length, first + Math.round(length * sampleRate));
-    for (let index = first; index < end; index += 1) {
-      samples[index] += render((index - first) / sampleRate);
-    }
-  }
-
-  dynamicBeats.forEach((start, beat) => {
-    const halfBeat = ((dynamicBeats[beat + 1] ?? start + beatLength) - start) / 2;
-    const note = [55, 55, 65.4, 49][Math.floor(beat / 2) % 4];
-    addHit(start, .24, (t) => .68 * Math.sin(twoPi * (49 * t + 2.45 * (1 - Math.exp(-t * 29)))) * Math.exp(-t * 18));
-    addHit(start + .045, .19, (t) => .21 * (Math.sin(twoPi * note * t) + .21 * Math.sin(twoPi * note * 3 * t)) * Math.min(1, t * 190) * Math.exp(-t * 9));
-    if (beat % 2 === 1) {
-      addHit(start, .13, (t) => (.24 * noise() + .09 * Math.sin(twoPi * 174 * t)) * Math.exp(-t * 30));
-    }
-    addHit(start + halfBeat, .085, (t) => .17 * noise() * Math.exp(-t * 49));
-  });
-
-  for (let index = 0; index < samples.length; index += 1) {
-    samples[index] = Math.tanh(samples[index]);
-  }
-  return samples;
-}
-
-function peakColumns(samples, width) {
-  const columns = Array.from({length:width},()=>[0,0,0,0]);
-  let low=0, mid=0;
-  const a=1-Math.exp(-twoPi*180/sampleRate), b=1-Math.exp(-twoPi*2200/sampleRate);
-  for(let i=0;i<samples.length;i++){
-    const v=samples[i]; low+=a*(v-low); mid+=b*(v-mid);
-    const c=columns[Math.min(width-1,Math.floor(i*width/samples.length))];
-    c[0]=Math.max(c[0],Math.abs(low)); c[1]=Math.max(c[1],Math.abs(mid-low)); c[2]=Math.max(c[2],Math.abs(v-mid)); c[3]=Math.max(c[3],Math.abs(v));
-  }
-  return columns;
-}
-
 function closestBeat(time, beats) {
   return beats.reduce((best, beat) => Math.abs(beat - time) < Math.abs(best - time) ? beat : best);
 }
@@ -68,7 +45,7 @@ export function mountBeatgrid(root) {
   const jump = find('jump');
   const status = find('deck-status');
   const gridButtons = [...root.querySelectorAll('[data-grid]')];
-  const samples = makeAudio();
+  let selected=0, track=makeTrack(tracks[selected]), zoom=8;
   const runningClicks = new Set();
 
   let context;
@@ -79,9 +56,9 @@ export function mountBeatgrid(root) {
   let anchor = 0;
   let offset = startingOffset;
   let grid = 'dynamic';
-  let metronome = false;
+  let metronome = true;
   let cue = null;
-  let peaks = new Float32Array(0);
+  let width=0;
   let metronomeIndex = 0;
   let beats = [];
 
@@ -89,7 +66,7 @@ export function mountBeatgrid(root) {
   const position = () => source ? Math.min(duration, context.currentTime - anchor) : time;
 
   function updateBeats() {
-    const timings = grid === 'straight' ? straightBeats : dynamicBeats;
+    const timings = grid === 'straight' ? track.straightBeats : track.dynamicBeats;
     beats = timings.map((beat) => beat + offset / 1000);
   }
 
@@ -98,23 +75,27 @@ export function mountBeatgrid(root) {
     find('time').value = label(now);
     seek.value = now;
     seek.setAttribute('aria-valuetext', label(now));
-    if (!paint || !peaks.length) return;
+    if (!paint || !width) return;
 
-    const width = peaks.length;
     const height = canvas.clientHeight;
     const bottom = height - 23;
     const center = bottom / 2;
-    const toX = (seconds) => seconds / duration * width;
+    const span=Math.min(duration,zoom*60/tracks[selected].bpm), left=Math.max(0,Math.min(duration-span,now-span/2));
+    const toX = seconds => (seconds-left)/span*width;
 
     paint.fillStyle = '#05060a';
     paint.fillRect(0,0,width,height);
-    for(let x=0;x<width;x++){
-      const [r,g,b,h]=peaks[x], m=Math.max(r,g,b)||1;
-      const n=[r,g,b].map(v=>Math.pow(v/m,1.6)), grey=n.reduce((s,v)=>s+v,0)/3;
-      paint.fillStyle='rgb('+n.map(v=>Math.round(255*Math.min(1,1.04*(v*.82+grey*.18)))).join(',')+')';
-      const amp=h*center*1.35;
-      paint.fillRect(x,center-amp,1,Math.max(1,amp*2));
-    }
+    const scale=center*.88/Math.max(2/3,track.index.peak);
+    drawSampleColumns(track.index,left,span,width,canvas.width,(x,w,lo,hi,t)=>{
+      const f=track.detail[Math.min(track.detail.length-1,Math.floor(t*track.fps))]||[0,0,0];
+      paint.fillStyle=rbColor(...f);
+      paint.fillRect(x,center-hi*scale,w,Math.max(1,(hi-lo)*scale));
+    });
+    const overview=find('overview'), oc=overview.getContext('2d'), ow=overview.width, oh=overview.height;
+    oc.fillStyle='#05060a';oc.fillRect(0,0,ow,oh);
+    drawSampleColumns(track.index,0,duration,ow,ow,(x,w,lo,hi,t)=>{oc.fillStyle=rbColor(...track.detail[Math.min(track.detail.length-1,Math.floor(t*track.fps))]);let h=Math.max(-lo,hi)*oh*.9;oc.fillRect(x,oh-h,w,Math.max(1,h));});
+    oc.fillStyle='#ffffff22';oc.fillRect(left/duration*ow,0,span/duration*ow,oh);
+    oc.fillStyle='#fff';oc.fillRect(now/duration*ow,0,1,oh);
     beats.forEach((beat,index)=>{
       const x=toX(beat), one=index%4===0;
       paint.fillStyle=one?'#ff4a3d':'rgba(255,255,255,.82)';
@@ -140,13 +121,13 @@ export function mountBeatgrid(root) {
   function resize() {
     if (!paint) return;
     const ratio = window.devicePixelRatio || 1;
-    const width = Math.floor(canvas.clientWidth);
+    width = Math.floor(canvas.clientWidth);
     const height = canvas.clientHeight;
     if (!width || !height) return;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     paint.setTransform(ratio, 0, 0, ratio, 0, 0);
-    peaks = peakColumns(samples, width);
+    const overview=find('overview');overview.width=Math.max(1,Math.floor(overview.clientWidth));overview.height=64;
     render();
   }
 
@@ -256,8 +237,8 @@ export function mountBeatgrid(root) {
     try {
       context ??= new AudioContext();
       if (!audioBuffer) {
-        audioBuffer = context.createBuffer(1, samples.length, sampleRate);
-        audioBuffer.copyToChannel(samples, 0);
+        audioBuffer = context.createBuffer(1, track.samples.length, sampleRate);
+        audioBuffer.copyToChannel(track.samples, 0);
       }
       await context.resume();
       start();
@@ -291,11 +272,18 @@ export function mountBeatgrid(root) {
     time = 0;
     offset = startingOffset;
     grid = 'dynamic';
-    metronome = false;
+    metronome = true;
     cue = null;
     updateControls();
   });
 
+  find('track').addEventListener('change',e=>{
+    pause(); selected=Number(e.target.value);track=makeTrack(tracks[selected]);audioBuffer=undefined;time=0;offset=0;cue=null;grid='dynamic';
+    find('name').textContent=tracks[selected].name;find('meta').textContent=tracks[selected].genre+' · '+tracks[selected].bpm+' BPM reference';
+    updateControls();
+  });
+  find('zoom').addEventListener('change',e=>{zoom=Number(e.target.value);render();});
+  find('overview').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();moveTo((e.clientX-r.left)/r.width*duration);});
   updateControls();
   new ResizeObserver(resize).observe(canvas);
 }
