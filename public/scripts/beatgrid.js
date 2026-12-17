@@ -2,7 +2,7 @@ const duration = 14;
 const sampleRate = 22_050;
 const twoPi = 2 * Math.PI;
 const beatLength = 60 / 118;
-const startingOffset = 80;
+const startingOffset = 0;
 const straightBeats = Array.from({ length: 28 }, (_, index) => .24 + beatLength * index);
 const dynamicBeats = [.24];
 for (let index = 1; index < straightBeats.length; index += 1) {
@@ -43,15 +43,15 @@ function makeAudio() {
 }
 
 function peakColumns(samples, width) {
-  const peaks = new Float32Array(width);
-  for (let x = 0; x < width; x += 1) {
-    const start = Math.floor(x * samples.length / width);
-    const end = Math.ceil((x + 1) * samples.length / width);
-    for (let index = start; index < end; index += 1) {
-      peaks[x] = Math.max(peaks[x], Math.abs(samples[index]));
-    }
+  const columns = Array.from({length:width},()=>[0,0,0,0]);
+  let low=0, mid=0;
+  const a=1-Math.exp(-twoPi*180/sampleRate), b=1-Math.exp(-twoPi*2200/sampleRate);
+  for(let i=0;i<samples.length;i++){
+    const v=samples[i]; low+=a*(v-low); mid+=b*(v-mid);
+    const c=columns[Math.min(width-1,Math.floor(i*width/samples.length))];
+    c[0]=Math.max(c[0],Math.abs(low)); c[1]=Math.max(c[1],Math.abs(mid-low)); c[2]=Math.max(c[2],Math.abs(v-mid)); c[3]=Math.max(c[3],Math.abs(v));
   }
-  return peaks;
+  return columns;
 }
 
 function closestBeat(time, beats) {
@@ -78,7 +78,7 @@ export function mountBeatgrid(root) {
   let time = 0;
   let anchor = 0;
   let offset = startingOffset;
-  let grid = 'straight';
+  let grid = 'dynamic';
   let metronome = false;
   let cue = null;
   let peaks = new Float32Array(0);
@@ -90,7 +90,7 @@ export function mountBeatgrid(root) {
 
   function updateBeats() {
     const timings = grid === 'straight' ? straightBeats : dynamicBeats;
-    beats = timings.map((beat) => beat + offset / 1000).filter((beat) => beat >= 0 && beat <= duration);
+    beats = timings.map((beat) => beat + offset / 1000);
   }
 
   function render() {
@@ -106,36 +106,34 @@ export function mountBeatgrid(root) {
     const center = bottom / 2;
     const toX = (seconds) => seconds / duration * width;
 
-    paint.fillStyle = '#282337';
-    paint.fillRect(0, 0, width, height);
-    beats.forEach((beat, index) => {
-      const x = toX(beat);
-      paint.fillStyle = index % 4 === 0 ? '#8b7ab6' : '#504364';
-      paint.fillRect(Math.round(x), 0, 1, bottom);
-      if (index % 4 === 0) paint.fillRect(Math.round(x), 0, 2, 5);
+    paint.fillStyle = '#05060a';
+    paint.fillRect(0,0,width,height);
+    for(let x=0;x<width;x++){
+      const [r,g,b,h]=peaks[x], m=Math.max(r,g,b)||1;
+      const n=[r,g,b].map(v=>Math.pow(v/m,1.6)), grey=n.reduce((s,v)=>s+v,0)/3;
+      paint.fillStyle='rgb('+n.map(v=>Math.round(255*Math.min(1,1.04*(v*.82+grey*.18)))).join(',')+')';
+      const amp=h*center*1.35;
+      paint.fillRect(x,center-amp,1,Math.max(1,amp*2));
+    }
+    beats.forEach((beat,index)=>{
+      const x=toX(beat), one=index%4===0;
+      paint.fillStyle=one?'#ff4a3d':'rgba(255,255,255,.82)';
+      paint.fillRect(x-(one?1:.5),0,one?2:1,bottom);
+      paint.fillStyle=one?'#ff3b30':'#9a9aa2';
+      for(const [y,dir] of [[0,1],[bottom,-1]]){
+        paint.beginPath();paint.moveTo(x-4,y);paint.lineTo(x+4,y);paint.lineTo(x,y+dir*6);paint.fill();
+      }
     });
-
-    paint.fillStyle = '#8274b5';
-    for (let x = 0; x < width; x += 1) {
-      const amplitude = peaks[x] * center * 1.48;
-      paint.fillRect(x, center - amplitude, 1, Math.max(1, amplitude * 2));
-    }
-    paint.fillStyle = '#b7a9e3';
-    for (let x = 0; x < width; x += 1) {
-      const amplitude = peaks[x] * center * .83;
-      paint.fillRect(x, center - amplitude, 1, Math.max(1, amplitude * 2));
-    }
-
     if (cue !== null) {
       const x = Math.min(width - 17, toX(cue));
-      paint.fillStyle = '#e8b993';
+      paint.fillStyle = '#2bff88';
       paint.fillRect(toX(cue), 0, 1, bottom);
       paint.fillRect(x, 2, 17, 15);
-      paint.fillStyle = '#231d2b';
+      paint.fillStyle = '#07080b';
       paint.font = 'bold 10px sans-serif';
       paint.fillText('A', x + 5, 13);
     }
-    paint.fillStyle = '#e9e1ff';
+    paint.fillStyle = '#ffffff';
     paint.fillRect(Math.min(width - 1, toX(now)), 0, 1.5, height);
   }
 
@@ -276,7 +274,7 @@ export function mountBeatgrid(root) {
     updateControls();
   });
   find('cue').addEventListener('click', () => {
-    cue = closestBeat(position(), beats);
+    cue = closestBeat(position(), beats.filter(beat => beat >= 0 && beat <= duration));
     updateControls();
   });
   jump.addEventListener('click', () => moveTo(cue));
@@ -292,7 +290,7 @@ export function mountBeatgrid(root) {
     pause();
     time = 0;
     offset = startingOffset;
-    grid = 'straight';
+    grid = 'dynamic';
     metronome = false;
     cue = null;
     updateControls();

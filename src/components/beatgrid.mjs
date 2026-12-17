@@ -2,7 +2,7 @@ export const beatgrid = `<div class="beatgrid" data-beatgrid>
   <div class="deck-top">
     <div>
       <span class="deck-name">Practice loop</span>
-      <p class="deck-meta">Synthetic audio · 118 BPM reference</p>
+      <p class="deck-meta">Synthetic audio · Variable tempo · 118 BPM reference</p>
     </div>
     <output class="deck-time" data-time>0:00.0</output>
   </div>
@@ -19,18 +19,18 @@ export const beatgrid = `<div class="beatgrid" data-beatgrid>
     </div>
     <div class="grid-tools">
       <div class="grid-switch" role="group" aria-label="Beatgrid type">
-        <button type="button" data-grid="straight" aria-pressed="true">Straight</button>
-        <button type="button" data-grid="dynamic" aria-pressed="false">Dynamic</button>
+        <button type="button" data-grid="straight" aria-pressed="false">Straight</button>
+        <button type="button" data-grid="dynamic" aria-pressed="true">Dynamic</button>
       </div>
       <div class="shift" role="group" aria-label="Beatgrid offset">
         <button type="button" data-shift="-20" aria-label="Move grid earlier by 20 milliseconds">−</button>
-        <output data-offset aria-label="Grid offset">+80 ms</output>
+        <output data-offset aria-label="Grid offset">0 ms</output>
         <button type="button" data-shift="20" aria-label="Move grid later by 20 milliseconds">+</button>
       </div>
     </div>
   </div>
   <div class="deck-bottom">
-    <p data-deck-status role="status">Straight grid selected. Cue A is unset.</p>
+    <p data-deck-status role="status">Dynamic grid selected. Cue A is unset.</p>
     <div>
       <button type="button" data-jump hidden>Jump to cue A</button>
       <button type="button" data-reset>Reset</button>

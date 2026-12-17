@@ -1,4 +1,3 @@
-import { beatgrid } from './components/beatgrid.mjs';
 import { media } from './components/media.mjs';
 
 export const title = 'Navid Divana | AI, automation & training';
@@ -48,7 +47,7 @@ export function body(base) {
       <a class="wordmark" href="#top" aria-label="Navid Divana, home">Navid<br> Divana</a>
       <nav class="navigation" aria-label="Portfolio">
         <ul class="project-links">
-          ${projects.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join('')}
+          ${projects.map(([id, name]) => `<li><a href="${id === 'prepdeck' ? base + 'prepdeck/' : '#' + id}">${name}</a></li>`).join('')}
         </ul>
         <ul class="profile-links">
           <li><a href="#about">About</a></li>
@@ -81,12 +80,7 @@ export function body(base) {
               </div>
               <p>I built PrepDeck to prepare tracks for Rekordbox. It brings tagging, tempo analysis, beatgrid review and cue placement into one workflow, including tracks whose tempo changes as they play.</p>
             </header>
-            <div class="demo-intro">
-              <h4>Try the beatgrid</h4>
-              <p>Play the loop with the metronome on. Compare the straight and dynamic grids, nudge the timing, or set a cue at the nearest beat.</p>
-            </div>
-            ${media([{ type: 'html', html: beatgrid, caption: 'An interactive browser adaptation of PrepDeck’s grid and cue tools, using generated audio.' }], base)}
-            <p class="feature-detail"><strong>How it works.</strong> The desktop app uses a Python analysis engine and a JavaScript interface. I can review its grid against Rekordbox’s, adjust the beat positions and cues, and explicitly write approved changes back to the library.</p>
+            <a class="text-link" href="${base}prepdeck/">Explore PrepDeck and try the interactive demo <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="case case-split" id="three-nil" aria-labelledby="three-nil-title">
