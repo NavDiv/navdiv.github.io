@@ -1,6 +1,6 @@
 import { media } from './components/media.mjs';
 
-export const title = 'Navid Divana | AI, automation & training';
+export const title = 'Navid Divana | Portfolio';
 export const description = 'Selected software, automation and web projects by Navid Divana, an Amsterdam-based educator and independent developer with a background in cognitive neuroscience.';
 
 const projects = [
@@ -61,7 +61,7 @@ export function body(base) {
         <header class="intro" id="top">
           <div class="intro-copy">
             <h1>Navid Divana</h1>
-            <p class="role">AI consulting, automation &amp; training</p>
+            <p class="role">Software, automation &amp; education</p>
             <p class="intro-note">I build software for the work I know firsthand, from preparing DJ sets to running a small business. My background is in cognitive neuroscience, teaching and course design.</p>
           </div>
           <figure class="portrait">
