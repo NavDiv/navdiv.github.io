@@ -80,7 +80,7 @@ export function body(base) {
               </div>
               <p>I built PrepDeck to prepare tracks for Rekordbox. It brings tagging, tempo analysis, beatgrid review and cue placement into one workflow, including tracks whose tempo changes as they play.</p>
             </header>
-            <a class="text-link" href="${base}prepdeck/">Explore PrepDeck and try the interactive demo <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="${base}prepdeck/">Explore PrepDeck <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="case case-split" id="three-nil" aria-labelledby="three-nil-title">
