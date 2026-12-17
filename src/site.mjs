@@ -131,6 +131,9 @@ export function body(base) {
               <div class="contact-links" id="contact">
                 <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
                 <a href="https://www.linkedin.com/in/naviddiv/">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="https://soundcloud.com/djdivana">SoundCloud <span aria-hidden="true">↗</span></a>
+                <a href="https://www.instagram.com/djdivana/">Instagram <span aria-hidden="true">↗</span></a>
+                <a href="https://www.ecstatic-dj.com/become-an-ecstatic-dj">Ecstatic DJ course instructor <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
