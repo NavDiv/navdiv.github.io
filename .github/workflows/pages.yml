@@ -1,0 +1,45 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Extract the Astro source
+        run: unzip -q navid-portfolio-source.zip -d portfolio
+      - name: Install dependencies
+        working-directory: portfolio
+        run: npm install --no-audit --no-fund
+      - name: Build Astro site
+        working-directory: portfolio
+        run: npm run build
+        env:
+          PORTFOLIO_SITE: ${{ steps.pages.outputs.origin }}
+          PORTFOLIO_BASE: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: portfolio/dist
+      - uses: actions/deploy-pages@v4
+        id: deploy
