@@ -99,7 +99,7 @@ function player(prefix,render){
  if(playing||token!==seq||!data)return;active=api;const when=c.currentTime+.035;anchor=when-pos;
  src=c.createBufferSource();src.buffer=data.buf;src.loop=true;const gain=c.createGain();gain.gain.value=.72;src.connect(gain).connect(c.destination);src.start(when,pos);playing=true;
  api.syncMetro(when,pos);button.textContent='Ⅱ Pause';const tick=()=>{if(!playing)return;render();raf=requestAnimationFrame(tick)};tick()},
- pause(){if(playing)pos=api.pos;playing=false;cancelAnimationFrame(raf);if(src){try{src.stop()}catch{}src.disconnect();src=null}if(metroSrc){try{metroSrc.stop()}catch{}metroSrc.disconnect();metroSrc=null}if(active===api)active=null;button.textContent='▶ Play';render()},
+ pause(){if(playing)pos=api.pos;playing=false;cancelAnimationFrame(raf);if(src){try{src.stop()}catch{}src.disconnect();src=null}if(metroSrc){try{metroSrc.stop()}catch{}metroSrc.disconnect();metroSrc=null}if(active===api)active=null;if(!button.disabled)button.textContent='▶ Play';render()},
  seek(p){const was=playing;api.pause();pos=clamp(p,0,Math.max(0,(data?.duration??tracks[i].duration)-.001));if(was)api.play();else render()},
  grid(beats,on){beatList=beats;metro=on;if(playing)api.syncMetro()},
  syncMetro(when=context().currentTime+.025,offset=(when-anchor)%data.duration){if(metroSrc){try{metroSrc.stop()}catch{}metroSrc.disconnect();metroSrc=null}if(!metro||!playing)return;
@@ -131,7 +131,7 @@ function setup(){
  if(mode==='shift'){shift=-80;beats=beats.map(v=>gridTime(v+shift/1000))}
  if(mode==='reset'){const j=Math.floor(beats.length/8)*4;beats=beats.map((v,i)=>gridTime(v+(i>=j?.135:0)))}
  $('task').textContent=mode==='compare'?'Switch between Plain, Drums, RB and Straight while listening. Which click best matches the rhythm?':mode==='shift'?'The entire grid is 80 ms early. Use ◀ / ▶ to shift it until the metronome matches the track.': 'The grid slips halfway through the loop. Find the drift, place the playhead on a transient and click Reset here.';
- $('jump-drift').hidden=mode!=='reset';$('grid-feedback').value='';grid.seek(0);updateGrid();
+ $('jump-drift').hidden=mode!=='reset';$('grid-feedback').value='';grid.pause();grid.seek(0);updateGrid();
 }
 function updateGrid(){
  by('[data-choice]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.choice===choice));b.disabled=mode!=='compare'});
@@ -142,10 +142,10 @@ function updateGrid(){
 }
 function renderGrid(){
  const t=tracks[grid.i],d=grid.data,now=grid.pos;
- $('grid-title').textContent=t.title;$('grid-artist').textContent=t.artist+' · '+t.style;$('grid-bpm').innerHTML=t.bpm.toFixed(1)+' <small>BPM</small>';
+ if($('grid-title').textContent!==t.title){$('grid-title').textContent=t.title;}const artist=t.artist+' · '+t.style;if($('grid-artist').textContent!==artist)$('grid-artist').textContent=artist;const bpm=t.bpm.toFixed(1)+' <small>BPM</small>';if($('grid-bpm').innerHTML!==bpm)$('grid-bpm').innerHTML=bpm;
  $('grid-time').value=format(now);$('grid-seek').max=d?.duration??t.duration;$('grid-seek').value=now;
  $('wave-loading').hidden=!!d;$('wave-loading').textContent=$('grid-play').disabled?'Loading audio waveform…':'Audio unavailable. Click Play to retry.';
- $('zoom-label').textContent=zoom+' beats';const span=zoom*60/t.bpm,left=now-span/2;
+ $('zoom-label').textContent=zoom+' beats';const duration=d?.duration??t.duration,span=Math.min(duration,zoom*60/t.bpm),left=clamp(now-span/2,0,Math.max(0,duration-span));
  drawWave($('grid-wave'),d,left,span,beats,now,points);
  drawWave($('grid-overview'),d,0,d?.duration??t.duration,[],now,points,true);
 }
@@ -169,14 +169,14 @@ $('check').addEventListener('click',()=>{
 });
 $('grid-seek').addEventListener('input',e=>grid.seek(Number(e.target.value)));
 function clickSeek(canvas,player,windowed=false){canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;
- const t=tracks[player.i],span=zoom*60/t.bpm;player.seek(windowed?player.pos-span/2+f*span:f*(player.data?.duration??t.duration))})}
+ const t=tracks[player.i],duration=player.data?.duration??t.duration,span=Math.min(duration,zoom*60/t.bpm),left=clamp(player.pos-span/2,0,Math.max(0,duration-span));player.seek(windowed?left+f*span:f*duration)})}
 clickSeek($('grid-wave'),grid,true);clickSeek($('grid-overview'),grid);
 $('zoom-in').addEventListener('click',()=>{zoom=Math.max(2,zoom/2);renderGrid()});$('zoom-out').addEventListener('click',()=>{zoom=Math.min(32,zoom*2);renderGrid()});
 const groups={Genre:['Jazz','Hip-hop','Funk','Electronic','House'],Character:['Groovy','Mellow','Warm','Driving','Danceable'],Sound:['Instrumental','Vocals','Live drums','Synths']};
 const states=tracks.map(t=>({tags:new Set(t.tags),energy:t.energy,approved:false}));
 const tags=player('tag',renderTagWave);
 function renderTagWave(){
- const t=tracks[tags.i];$('tag-title').textContent=t.title;$('tag-artist').textContent=t.artist+' · '+t.style;
+ const t=tracks[tags.i];if($('tag-title').textContent!==t.title)$('tag-title').textContent=t.title;const artist=t.artist+' · '+t.style;if($('tag-artist').textContent!==artist)$('tag-artist').textContent=artist;
  drawWave($('tag-wave'),tags.data,0,tags.data?.duration??t.duration,[],tags.pos,[],true)
 }
 function tagButton(label,pressed,handler){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(pressed));b.addEventListener('click',handler);return b}
