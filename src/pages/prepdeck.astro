@@ -1,14 +1,52 @@
 ---
-import { beatgrid } from '../components/beatgrid.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>PrepDeck | Navid Divana</title><meta name="description" content="PrepDeck, a desktop DJ preparation tool by Navid Divana."/><link rel="stylesheet" href={base+'styles/site.css'}/><link rel="stylesheet" href={base+'styles/prepdeck.css'}/><script type="module" src={base+'scripts/site.js'}></script></head>
-<body class="pd"><div class="pd-wrap">
-<header class="pd-nav"><a href={base}>← Navid Divana / Portfolio</a><span>PrepDeck</span></header>
-<section class="pd-hero"><h1>PREP<span>DECK</span></h1><p class="pd-lead">Track preparation for Rekordbox</p><p>PrepDeck is a macOS application for analysing and reviewing beatgrids, hot cues, musical keys and tags. I developed it for my own DJ workflow, particularly for music with changing tempos.</p></section>
-<section class="pd-section" id="demo"><h2>Application preview</h2><div class="pd-preview"><div class="pd-window" inert aria-hidden="true"><div class="pd-bar"><strong>PREP<span>DECK</span></strong><b>PREP</b><span>MIX</span><span>MIDI</span><small>Browser demonstration</small></div><div class="pd-workspace"><div class="pd-main"><Fragment set:html={beatgrid}/></div><aside class="pd-side"><h3>Track preparation</h3><span>GRID REVIEW</span><p>Compare timing and listen.</p><span>HOT CUES</span><div class="pd-pads"><i>A</i><i>B</i><i>C</i><i>D</i></div><span>NOTES</span><p>Review before writing to Rekordbox.</p></aside></div></div>
-<div class="pd-construction" role="status"><strong>Under construction</strong><span>Interactive demo temporarily unavailable.</span></div></div></section>
-<section class="pd-section"><h2>Features</h2><dl class="pd-feature-list"><div><dt>Prep</dt><dd>Review and adjust beatgrids, hot cues, keys and tags before writing changes to Rekordbox.</dd></div><div><dt>Mix</dt><dd>Arrange playlists, edit transitions and export a mix to WAV.</dd></div><div><dt>MIDI</dt><dd>Map controller inputs to keyboard shortcuts and manage mappings.</dd></div></dl></section>
-<section class="pd-section"><h2>Implementation</h2><p>Python analysis engine, JavaScript desktop interface and Rekordbox integration. The app supports test writes on copies and explicit approval before applying changes to the library.</p><a href={base}>← Back to portfolio</a></section>
-</div></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PrepDeck | Navid Divana</title>
+<meta name="description" content="An experimental macOS track preparation tool for my Rekordbox library."/>
+<link rel="stylesheet" href={base+'styles/prepdeck.css'}/>
+<script type="module" src={base+'scripts/prepdeck-lab.js'}></script>
+</head>
+<body class="pd">
+<header class="wrap nav"><a href={base}>← Navid Divana</a><a href="#lab">Try PrepDeck</a></header>
+<main class="wrap">
+<section class="hero">
+<div><p class="product"><strong>PREP<span>DECK</span></strong></p><h1>A closer look at<br/>track preparation.</h1></div>
+<div class="intro"><p>My macOS toolkit for preparing tracks for Rekordbox: compare beatgrids, fix timing, review cues and organise music with a personal tag system.</p><p class="muted">An experimental project built around my own DJ library.</p><a class="textlink" href="#lab">Explore the interactive demos ↓</a></div>
+</section>
+<section class="section" id="lab">
+<div class="section-head"><div><h2>Beatgrid lab</h2><p>Listen to the music and the metronome. Find the grid that follows the beat, or fix a grid yourself.</p></div><div class="legend"><span><i class="red"></i>Bass</span><span><i class="green"></i>Mids</span><span><i class="blue"></i>Highs</span></div></div>
+<div class="deck" id="grid-lab">
+<div class="appbar"><strong>PREP<span>DECK</span></strong><span class="active-tab">PREP</span><span class="subtab">Grid review</span><span class="right muted">Web practice</span></div>
+<div class="lab-layout">
+<aside class="library"><h3>Track selection</h3><div id="grid-tracks" class="track-list"></div><p class="small muted">Three licensed excerpts</p></aside>
+<div class="player-panel">
+<div class="trackhead"><div><h3 id="grid-title">Night Jazz</h3><div id="grid-artist" class="muted">Ketsa</div></div><div class="numbers"><output id="grid-time">00:00.00</output><strong id="grid-bpm">75.9 <small>BPM</small></strong></div></div>
+<div class="waveblock"><canvas id="grid-wave" class="zoom" aria-label="RGB waveform with beatgrid. Click to seek."></canvas><div class="zoom-controls"><button id="zoom-out" title="Zoom out">−</button><span id="zoom-label">8 beats</span><button id="zoom-in" title="Zoom in">+</button></div><div id="wave-loading" class="loading">Loading audio waveform…</div></div>
+<canvas id="grid-overview" class="overview" aria-label="Track overview; click to seek"></canvas>
+<label class="sr" for="grid-seek">Playback position</label><input id="grid-seek" type="range" min="0" max="1" step=".001" value="0"/>
+<div class="transport"><button class="play" id="grid-play">▶ Play</button><button id="metro" aria-pressed="true">Metronome</button><div class="spacer"></div><button id="nudge-left" title="Earlier 10 ms; Shift-click for 1 ms">◀</button><output id="shift-value">0 ms</output><button id="nudge-right" title="Later 10 ms; Shift-click for 1 ms">▶</button><button id="reset-here">Reset here</button><button id="undo" title="Undo last edit">↶</button></div>
+<div class="choice"><span>Grid</span><button data-choice="plain">Plain</button><button data-choice="drums">Drums</button><button data-choice="rb">RB</button><button data-choice="straight">Straight</button><span class="muted right">Loop ∞</span></div>
+</div></div>
+<div class="exercise"><div class="exercise-switch" role="group" aria-label="Choose exercise"><button data-mode="compare" aria-pressed="true">Compare grids</button><button data-mode="shift" aria-pressed="false">Fix an offset</button><button data-mode="reset" aria-pressed="false">Fix a drift</button></div><p id="task">Switch between the four grids while listening. Which click best matches the rhythm?</p><div class="exercise-actions"><button id="jump-drift" hidden>Find the drift</button><button id="check" class="primary">Check alignment</button><button id="restart">Start over</button><output id="grid-feedback" role="status"></output></div></div>
+</div>
+<p class="fine">These practice grids are prepared from measured transients, not live results from PrepDeck’s analysis engine or Rekordbox. The RB option is a simulated imported grid. The RGB rendering and Reset here algorithm are adapted from PrepDeck’s source.</p>
+</section>
+<section class="section" id="tags">
+<div class="section-head"><div><h2>Tag review</h2><p>Listen to a track, review its suggested tags and make the final call yourself.</p></div></div>
+<div class="deck" id="tag-lab"><div class="appbar"><strong>PREP<span>DECK</span></strong><span class="active-tab">PREP</span><span class="subtab">Tags</span><span class="right muted">Web practice</span></div>
+<div class="tag-layout"><aside class="library"><h3>Track selection</h3><div id="tag-tracks" class="track-list"></div></aside><div class="tag-player"><div class="trackhead"><div><h3 id="tag-title">Night Jazz</h3><div id="tag-artist" class="muted">Ketsa</div></div><button class="play" id="tag-play">▶ Play</button></div><canvas id="tag-wave" class="tagwave" aria-label="RGB waveform; click to seek"></canvas><p class="muted small">Selected tags</p><div id="selected-tags" class="chips"></div><div class="tag-actions"><button id="tag-restore">Restore suggestions</button><button id="tag-save" class="primary">OK → Next</button></div><output id="tag-feedback" role="status"></output></div>
+<aside class="tag-editor"><h3>Tags</h3><p class="muted small">Energy / NRG</p><div id="energy" class="chips"></div><div id="tag-groups"></div></aside></div>
+</div><p class="fine">Illustrative suggestions and a reduced example taxonomy. PrepDeck itself learns from my personal Rekordbox My Tags and audio features. Nothing on this page is written to Rekordbox.</p>
+</section>
+<section class="section features" id="features">
+<h2>Inside PrepDeck</h2>
+<article><div><h3>Review beatgrids and hot cues</h3><p>Listen with a metronome, compare analysis options, adjust timing locally and check cue points before committing them.</p></div><div class="feature-detail"><span>Plain</span><span>Drums</span><span>RB</span><span>Straight</span><span>Reset here</span></div></article>
+<article><div><h3>Prepare your own tagging workflow</h3><p>Review model suggestions, customise your energy and music tags, and approve changes track by track.</p></div><div class="feature-detail"><span>NRG 0–5</span><span>My Tags</span><span>Tags OK?</span></div></article>
+<article><div><h3>Mix and customise</h3><p>Arrange playlists, edit transitions, export mixes and configure MIDI controller mappings for your own workflow.</p></div><div class="feature-detail"><span>Mix</span><span>MIDI mappings</span><span>WAV export</span></div></article>
+</section>
+<section class="section about"><h2>Development status</h2><p>Built and tested primarily against my own library and macOS setup. Analysis, tag predictions and write-back have not been validated on other installations. PrepDeck is a private experimental project, not a supported release.</p><details><summary>Music credits and licenses</summary><ul id="credits"></ul></details><a href={base}>← Back to portfolio</a></section>
+</main></body></html>
