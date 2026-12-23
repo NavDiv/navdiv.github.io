@@ -224,3 +224,44 @@ h2 {font-size:clamp(28px,3.3vw,42px)}
   .hero {min-height:305px}
   .hero-art {width:86%}
 }
+
+/* Section navigation and fine marks borrowed from audio hardware. */
+.masthead {
+  position:sticky;top:0;z-index:5;
+  background:#080909f5;
+}
+.nav-links a {
+  position:relative;display:grid;align-items:center;min-height:42px;
+  color:#bdc6c0;font-size:14px;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a[aria-current="location"] {color:#fff;text-decoration:none}
+.nav-links a::after {
+  content:"";position:absolute;inset:auto 0 2px;height:1px;
+  background:var(--nav-marker,#a7dabe);transform:scaleX(0);transform-origin:left;
+  transition:transform 180ms ease-out;
+}
+.nav-links a[href="#tags"] {--nav-marker:#ffc88a}
+.nav-links a[href="#screenshots"] {--nav-marker:#c7b5ee}
+.nav-links a:hover::after,.nav-links a[aria-current="location"]::after {transform:scaleX(1)}
+#lab,#tags,#screenshots {scroll-margin-top:68px}
+.record::after {
+  content:"";position:absolute;inset:2.6%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 2deg,#b7dbc27a 0 .45deg,transparent .45deg 6deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px),#000 calc(100% - 1px),transparent);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px),#000 calc(100% - 1px),transparent);
+}
+#lab {border-top-color:#638d77}
+#tags {border-top-color:#977552}
+#screenshots {border-top-color:#837097}
+.gallery-controls button {transition:background-color 160ms ease,color 160ms ease}
+.gallery-controls button:enabled:hover {background:#d7c7f1}
+@media(max-width:560px) {
+  .nav {height:auto;min-height:48px;flex-wrap:wrap;column-gap:12px}
+  .nav .brand {padding-block:7px;white-space:nowrap}
+  .nav-links {display:flex;gap:12px;max-width:100%;overflow-x:auto}
+  .nav-links a {font-size:13px;min-height:34px}
+  #lab,#tags,#screenshots {scroll-margin-top:93px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav-links a::after,.gallery-controls button {transition:none}
+}
