@@ -92,9 +92,9 @@ export function body(base) {
             </div>
             ${media([
               { type: 'html', label: 'Workflow', html: accountingWorkflow },
-              { type: 'html', label: 'Overzicht', html: `<iframe class="invoice-frame" style="height:36rem" title="Overzicht · fictional bookkeeping preview" src="${base}media/accounting-demo.html#overview" sandbox loading="lazy"></iframe>`, caption: 'Fictional dashboard with cash, revenue, profit and open work.' },
-              { type: 'html', label: 'Balans', html: `<iframe class="invoice-frame" style="height:36rem" title="Balans · fictional bookkeeping preview" src="${base}media/accounting-demo.html#balance" sandbox loading="lazy"></iframe>`, caption: 'Fictional balance sheet showing assets, liabilities and equity.' },
-              { type: 'html', label: 'Winst & verlies', html: `<iframe class="invoice-frame" style="height:36rem" title="Winst & verlies · fictional bookkeeping preview" src="${base}media/accounting-demo.html#profit" sandbox loading="lazy"></iframe>`, caption: 'Fictional profit and loss report grouped by account.' },
+              { type: 'html', label: 'Overzicht', html: `<iframe class="invoice-frame" style="height:36rem" title="Overzicht · fictional bookkeeping preview" src="${base}media/bookkeeping-preview.html#overview" sandbox loading="lazy"></iframe>`, caption: 'Fictional dashboard with cash, revenue, profit and open work.' },
+              { type: 'html', label: 'Balans', html: `<iframe class="invoice-frame" style="height:36rem" title="Balans · fictional bookkeeping preview" src="${base}media/bookkeeping-preview.html#balance" sandbox loading="lazy"></iframe>`, caption: 'Fictional balance sheet showing assets, liabilities and equity.' },
+              { type: 'html', label: 'Winst & verlies', html: `<iframe class="invoice-frame" style="height:36rem" title="Winst & verlies · fictional bookkeeping preview" src="${base}media/bookkeeping-preview.html#profit" sandbox loading="lazy"></iframe>`, caption: 'Fictional profit and loss report grouped by account.' },
               { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Sample invoice with fictional data" src="${base}media/sample-invoice.html" sandbox loading="lazy"></iframe>`, caption: 'Sample invoice generated with fictional transaction data.' }
             ], base)}
           </article>
