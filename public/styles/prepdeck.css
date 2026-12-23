@@ -26,3 +26,17 @@
 .offset-tools .tool-tip{right:50%;transform:translateX(50%);align-items:center}
 .reset-tools .tool-tip{right:0;align-items:flex-end}
 .reset-tools .tool-tip>span:first-child{margin-right:24px}
+
+@property --hint-scan{syntax:"<percentage>";inherits:true;initial-value:-15%}
+@property --hint-glow{syntax:"<number>";inherits:true;initial-value:0}
+.tool-tip{position:relative;overflow:hidden}
+.tool-tip::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ opacity:var(--hint-glow);
+ background:linear-gradient(105deg,transparent 0,#00e5ff55 48%,#b4f8ff 50%,transparent 53%) no-repeat;
+ background-size:24% 100%;
+ background-position:var(--hint-scan) 0;
+}

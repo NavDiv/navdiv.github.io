@@ -137,7 +137,15 @@ function setup(){
  const tip=$(mode==='compare'?'grid-tip':mode==='shift'?'offset-tip':'reset-tip');
  tip.getAnimations().forEach(animation=>animation.cancel());
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  tip.animate([{opacity:.55},{opacity:1}],{duration:280,easing:'ease-out'});
+  tip.animate([
+   {opacity:0,translate:'0 -5px',filter:'brightness(1.65)'},
+   {opacity:.85,translate:'0 0',filter:'brightness(1.25)',offset:.55},
+   {opacity:1,translate:'0 0',filter:'brightness(1)'}
+  ],{duration:480,easing:'cubic-bezier(.2,.7,.25,1)'});
+  tip.animate([
+   {'--hint-scan':'-15%', '--hint-glow':'.75'},
+   {'--hint-scan':'115%', '--hint-glow':'0'}
+  ],{duration:560,easing:'ease-out'});
  }
  $('jump-drift').hidden=mode!=='reset';$('grid-feedback').value='';grid.pause();grid.seek(0);updateGrid();
 }
