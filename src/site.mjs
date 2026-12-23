@@ -1,7 +1,7 @@
 import { media } from './components/media.mjs';
 
 export const title = 'Navid Divana | Portfolio';
-export const description = 'Selected software, automation and web projects by Navid Divana, an Amsterdam-based educator and independent developer with a background in cognitive neuroscience.';
+export const description = 'Portfolio of Navid Divana, an Amsterdam-based professional DJ, DJ instructor, Dutch language teacher and independent software developer.';
 
 const projects = [
   ['prepdeck', 'PrepDeck'],
@@ -61,8 +61,8 @@ export function body(base) {
         <header class="intro" id="top">
           <div class="intro-copy">
             <h1>Navid Divana</h1>
-            <p class="role">Software, automation &amp; education</p>
-            <p class="intro-note">I build software for the work I know firsthand, from <strong>preparing DJ sets</strong> to <strong>running a small business</strong>. My background is in cognitive neuroscience, teaching and course design.</p>
+            <p class="role">Professional DJ, DJ instructor &amp; software developer</p>
+            <p class="intro-note">I’m an Amsterdam-based <strong>professional DJ and DJ instructor</strong>. I perform at events, teach DJ lessons and workshops, and teach Dutch as a second language. I also build software for the work I know firsthand, from preparing DJ sets to running a small business.</p>
           </div>
           <figure class="portrait">
             <img src="${base}media/navid-divana.png" width="480" height="480" alt="Portrait of Navid Divana" fetchpriority="high">
@@ -127,10 +127,11 @@ export function body(base) {
         <section class="about" id="about" aria-labelledby="about-title">
           ${sectionBar('About', 'about-title')}
           <div class="about-grid">
-            <p class="about-lead">Research, teaching and hands-on development.</p>
+            <p class="about-lead">DJ performance, education and software development.</p>
             <div>
               <p>I have an <strong>MSc in Brain &amp; Cognition</strong> from Erasmus University Rotterdam and worked as a neuropsychology research assistant at AMC Amsterdam. My research involved experimental design, programming tasks and analysing data.</p>
-              <p>I’ve taught Dutch as a second language, coached job seekers and co-developed an <strong>online DJ course with more than 70 video lessons</strong>. Teaching has given me practice in breaking technical material down and adapting it to what people already know.</p>
+              <p>Through Divana Music, I <strong>perform professionally as a DJ</strong> and teach <strong>one-to-one DJ lessons and workshops</strong>. I also co-developed an <strong>online DJ course with more than 70 video lessons</strong>.</p>
+              <p>I teach <strong>Dutch as a second language</strong> and have coached job seekers. Across those roles, I adapt lessons to what each learner already knows and what they want to achieve.</p>
               <div class="contact-links" id="contact">
                 <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
                 <a href="https://www.linkedin.com/in/naviddiv/">LinkedIn <span aria-hidden="true">↗</span></a>
