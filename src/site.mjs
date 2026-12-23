@@ -5,7 +5,7 @@ export const description = 'Selected software, automation and web projects by Na
 
 const projects = [
   ['prepdeck', 'PrepDeck'],
-  ['three-nil', 'Three Nil Boekhouding'],
+  ['accounting-workflow', 'Accounting Workflow'],
   ['hypnoserver', 'HypnoServer'],
   ['divana-music', 'Divana Music']
 ];
@@ -83,16 +83,16 @@ export function body(base) {
             <a class="text-link" href="${base}prepdeck/">Explore PrepDeck <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="case case-split" id="three-nil" aria-labelledby="three-nil-title">
+          <article class="case case-split" id="accounting-workflow" aria-labelledby="accounting-workflow-title">
             <div class="case-copy">
-              <h3 id="three-nil-title">Three Nil<br class="optional-break"> Boekhouding</h3>
+              <h3 id="accounting-workflow-title">Accounting Workflow</h3>
               <p class="project-type">AI-assisted business automation</p>
               <p>I built this accounting workflow for my DJ and teaching business. It uses Google Sheets, Apps Script and a Node.js invoice generator to connect invoices, ledger entries and bank imports.</p>
               <p>An assistant can gather billing details from previous records and calendar entries. The workflow numbers the invoice, checks that the booking balances and prepares a Gmail draft for my review.</p>
             </div>
             ${media([
               { type: 'html', label: 'Workflow', html: accountingWorkflow },
-              { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Three Nil invoice template with fictional data" src="${base}media/three-nil-sample.html" sandbox loading="lazy"></iframe>`, caption: 'Rendered with the Three Nil template using fictional transaction data.' }
+              { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Sample invoice with fictional data" src="${base}media/sample-invoice.html" sandbox loading="lazy"></iframe>`, caption: 'Sample invoice generated with fictional transaction data.' }
             ], base)}
           </article>
 
