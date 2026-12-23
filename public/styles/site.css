@@ -302,3 +302,5 @@ main { margin-inline-start: var(--rail); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+#accounting-workflow .invoice-frame { height: 36rem; }
