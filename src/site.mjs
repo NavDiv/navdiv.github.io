@@ -92,10 +92,10 @@ export function body(base) {
             </div>
             ${media([
               { type: 'html', label: 'Workflow', html: accountingWorkflow },
-              { type: 'html', label: 'Overzicht', html: `<iframe class="invoice-frame" title="Overzicht · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=2#overview" sandbox loading="lazy"></iframe>`, caption: 'Monthly revenue and costs, tax reserves and available cash. Fictional data.' },
-              { type: 'html', label: 'Balans', html: `<iframe class="invoice-frame" title="Balans · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=2#balance" sandbox loading="lazy"></iframe>`, caption: 'Fictional balance sheet showing assets, liabilities and equity.' },
-              { type: 'html', label: 'Winst & verlies', html: `<iframe class="invoice-frame" title="Winst & verlies · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=2#profit" sandbox loading="lazy"></iframe>`, caption: 'Fictional profit and loss report grouped by account.' },
-              { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Sample invoice with fictional data" src="${base}media/sample-invoice.html" sandbox loading="lazy"></iframe>`, caption: 'Sample invoice generated with fictional transaction data.' }
+              { type: 'html', label: 'Overzicht', html: `<iframe class="invoice-frame" title="Overzicht · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=2#overview" sandbox loading="lazy"></iframe>`, caption: 'Fictional data for demonstration.' },
+              { type: 'html', label: 'Balans', html: `<iframe class="invoice-frame" title="Balans · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=2#balance" sandbox loading="lazy"></iframe>`, caption: 'Fictional data for demonstration.' },
+              { type: 'html', label: 'Winst & verlies', html: `<iframe class="invoice-frame" title="Winst & verlies · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=2#profit" sandbox loading="lazy"></iframe>`, caption: 'Fictional data for demonstration.' },
+              { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Sample invoice with fictional data" src="${base}media/sample-invoice.html" sandbox loading="lazy"></iframe>`, caption: 'Fictional data for demonstration.' }
             ], base)}
           </article>
 

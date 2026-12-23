@@ -303,4 +303,14 @@ main { margin-inline-start: var(--rail); }
   html { scroll-behavior: auto; }
 }
 
-#accounting-workflow .invoice-frame { height: 36rem; }
+#accounting-workflow { align-items: start; }
+#accounting-workflow .gallery { min-width: 0; overflow-anchor: none; }
+#accounting-workflow .gallery-nav { flex-wrap: wrap; }
+#accounting-workflow .media-panel { width: 100%; margin: 0; }
+#accounting-workflow .invoice-frame {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36rem;
+  min-height: 36rem;
+  max-height: 36rem;
+}
