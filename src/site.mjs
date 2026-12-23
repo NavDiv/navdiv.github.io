@@ -132,6 +132,7 @@ export function body(base) {
               <p>I have an <strong>MSc in Brain &amp; Cognition</strong> from Erasmus University Rotterdam and worked as a neuropsychology research assistant at AMC Amsterdam. My research involved experimental design, programming tasks and analysing data.</p>
               <p>Through Divana Music, I <strong>perform professionally as a DJ</strong> and teach <strong>one-to-one DJ lessons and workshops</strong>. I also co-developed an <strong>online DJ course with more than 70 video lessons</strong>.</p>
               <p>I teach <strong>Dutch as a second language</strong> and have coached job seekers. Across those roles, I adapt lessons to what each learner already knows and what they want to achieve.</p>
+              <p><strong>Languages</strong><br>Fluent in Dutch, English and Farsi. Professional working proficiency in German.</p>
               <div class="contact-links" id="contact">
                 <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
                 <a href="https://www.linkedin.com/in/naviddiv/">LinkedIn <span aria-hidden="true">↗</span></a>
