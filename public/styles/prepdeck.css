@@ -283,3 +283,21 @@ h2 {font-size:clamp(28px,3.3vw,42px)}
   16%,48%,80% {opacity:.74}
   100% {opacity:.28}
 }
+
+:root {
+  --display:"Source Sans 3 Variable","Source Sans 3",sans-serif;
+  --heading:#eee5d6;
+}
+h1,h2 {color:var(--heading)}
+.hero h1 {
+  font-weight:650;
+  letter-spacing:-.043em;
+  line-height:.97;
+}
+h2 {font-weight:650;letter-spacing:-.033em}
+.product {
+  font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  letter-spacing:.075em;
+  color:var(--heading);
+}
+.preview-caption h3,.features article h3 {color:var(--heading);font-weight:650}
