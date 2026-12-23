@@ -1,4 +1,11 @@
 ---
+import '@fontsource-variable/source-sans-3';
+
+const previews = [
+  { title: 'Grid review', description: 'Compare analysis engines and fix timing.' },
+  { title: 'Tag review', description: 'Review suggestions and refine your library.' },
+  { title: 'Mix view', description: 'Arrange tracks and shape transitions.' },
+];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
@@ -7,17 +14,32 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>PrepDeck | Navid Divana</title>
 <meta name="description" content="An experimental macOS track preparation tool for my Rekordbox library."/>
-<link rel="stylesheet" href={base+'styles/prepdeck.css?v=5'}/>
+<link rel="stylesheet" href={base+'styles/prepdeck.css?v=7'}/>
 <script type="module" src={base+'scripts/prepdeck-lab.js?v=6'}></script>
 </head>
 <body class="pd">
-<header class="wrap nav"><a href={base}>← Navid Divana</a><a href="#lab">Try PrepDeck</a></header>
+<header class="masthead">
+  <nav class="wrap nav" aria-label="PrepDeck">
+    <a class="brand" href={base}>← Navid Divana</a>
+    <div class="nav-links"><a href="#lab">Beat Grid Lab</a><a href="#tags">Tag Review</a><a href="#screenshots">Screenshots</a></div>
+  </nav>
+</header>
 <main class="wrap">
 <section class="hero">
-<div><p class="product"><strong>PREP<span>DECK</span></strong></p><h1>A closer look at<br/>track preparation.</h1></div>
-<div class="intro"><p>My macOS toolkit for preparing tracks for Rekordbox: compare beatgrids, fix timing, review cues and organise music with a personal tag system.</p><p class="muted">An experimental project built around my own DJ library.</p><a class="textlink" href="#lab">Explore the interactive demos ↓</a></div>
+  <div class="hero-copy">
+    <p class="product"><strong>PREP<span>DECK</span></strong></p>
+    <h1>Get every track<br/>ready to mix.</h1>
+    <div class="intro"><p>My macOS toolkit for preparing tracks for Rekordbox. Get the beatgrid right, review cue points, and organise music the way you actually play it.</p></div>
+    <a class="hero-cta" href="#lab">Try the Beat Grid Lab <span aria-hidden="true">↘</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="record"><div class="record-label"></div></div><div class="record-marker"></div></div>
 </section>
-<section class="section" id="lab">
+<nav class="section-nav" aria-label="On this page">
+  <a href="#lab"><span class="section-dot grid-dot"></span>Beat Grid Lab <span aria-hidden="true">↘</span></a>
+  <a href="#tags"><span class="section-dot tag-dot"></span>Tag Review <span aria-hidden="true">↘</span></a>
+  <a href="#screenshots"><span class="section-dot gallery-dot"></span>Screenshots <span aria-hidden="true">↘</span></a>
+</nav>
+<section class="section lab-section" id="lab">
 <div class="section-head"><div><h2>Beat Grid Lab</h2><p>I wanted to be able to grid anything I might play. A drum-machine track often holds a steady tempo, while a live instrumental performance can speed up or slow down. A straight grid can drift away from those live beats, making it harder to sync tracks across genres.</p><p>In my Rekordbox workflow, getting those tracks ready often took a few extra steps. I built PrepDeck to compare multiple analysis engines and grid options so I could get to a usable grid faster, with fewer manual corrections. When a track still needs a tweak, I can shift the whole grid or realign it at the point where it drifts.</p><p class="lab-lead">Try it yourself. Choose a track and an assignment, then use the metronome to check your work.</p></div><div class="legend"><span><i class="red"></i>Bass</span><span><i class="green"></i>Mids</span><span><i class="blue"></i>Highs</span></div></div>
 <div class="deck" id="grid-lab">
 <div class="appbar"><strong>PREP<span>DECK</span></strong><span class="active-tab">PREP</span><span class="subtab">Grid review</span><span class="right muted">Web practice</span></div>
@@ -36,18 +58,63 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 </div>
 <p class="fine">These practice grids are prepared from measured transients, not live results from PrepDeck’s analysis engine or Rekordbox. The RB option is a simulated imported grid. The RGB rendering and Reset here algorithm are adapted from PrepDeck’s source.</p>
 </section>
-<section class="section" id="tags">
+<section class="section lab-section" id="tags">
 <div class="section-head"><div><h2>Tag review</h2><p>PrepDeck learns how I tag tracks in my Rekordbox library, analyses the music itself and uses metadata from music repositories and online sources such as Discogs to inform its suggestions. In the demo, listen to each track, review the suggested tags and make the final call yourself.</p></div></div>
 <div class="deck" id="tag-lab"><div class="appbar"><strong>PREP<span>DECK</span></strong><span class="active-tab">PREP</span><span class="subtab">Tags</span><span class="right muted">Web practice</span></div>
 <div class="tag-layout"><aside class="library"><h3>Track selection</h3><div id="tag-tracks" class="track-list"></div></aside><div class="tag-player"><div class="trackhead"><div><h3 id="tag-title">Night Jazz</h3><div id="tag-artist" class="muted">Ketsa</div></div><button class="play" id="tag-play">▶ Play</button></div><canvas id="tag-wave" class="tagwave" aria-label="RGB waveform; click to seek"></canvas><p class="muted small">Selected tags</p><div id="selected-tags" class="chips"></div><div class="tag-actions"><button id="tag-restore">Restore suggestions</button><button id="tag-save" class="primary">OK → Next</button></div><output id="tag-feedback" role="status"></output></div>
 <aside class="tag-editor"><h3>Tags</h3><p class="muted small">Energy / NRG</p><div id="energy" class="chips"></div><div id="tag-groups"></div></aside></div>
 </div><p class="fine">The demo uses sample suggestions and a smaller tag set. Your choices stay in this browser session.</p>
 </section>
+<section class="section screenshots" id="screenshots">
+  <div class="gallery-heading">
+    <div><h2>Inside the app</h2><p>PrepDeck screenshots coming soon.</p></div>
+    <div class="gallery-controls" hidden>
+      <button type="button" data-gallery-prev aria-label="Previous screenshot">←</button>
+      <button type="button" data-gallery-next aria-label="Next screenshot">→</button>
+    </div>
+  </div>
+  <ul class="screenshot-list" tabindex="0" aria-label="Screenshot previews">
+    {previews.map(({ title, description }) => (
+      <li class="screenshot-card">
+        <div class="preview-slot" aria-hidden="true"><span></span></div>
+        <div class="preview-caption"><h3>{title}</h3><p>{description}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
 <section class="section features" id="features">
-<h2>Inside PrepDeck</h2>
+<h2>What you can do</h2>
 <article><div><h3>Review beatgrids and hot cues</h3><p>Listen with a metronome, compare analysis options, adjust timing locally and check cue points before committing them.</p></div><div class="feature-detail"><span>Plain</span><span>Drums</span><span>RB</span><span>Straight</span><span>Reset here</span></div></article>
 <article><div><h3>Prepare your own tagging workflow</h3><p>Review model suggestions, customise your energy and music tags, and approve changes track by track.</p></div><div class="feature-detail"><span>NRG 0–5</span><span>My Tags</span><span>Tags OK?</span></div></article>
 <article><div><h3>Mix and customise</h3><p>Arrange playlists, edit transitions, export mixes and configure MIDI controller mappings for your own workflow.</p></div><div class="feature-detail"><span>Mix</span><span>MIDI mappings</span><span>WAV export</span></div></article>
 </section>
 <section class="section about"><h2>Development status</h2><p>Built and tested primarily against my own library and macOS setup. Analysis, tag predictions and write-back have not been validated on other installations. PrepDeck is a private experimental project, not a supported release.</p><details><summary>Music credits and licenses</summary><ul id="credits"></ul></details><a href={base}>← Back to portfolio</a></section>
-</main></body></html>
+</main>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.screenshot-list');
+  const controls = document.querySelector<HTMLElement>('.gallery-controls');
+  const previous = document.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-gallery-next]');
+
+  if (gallery && controls && previous && next) {
+    const update = () => {
+      const remaining = gallery.scrollWidth - gallery.clientWidth;
+      controls.hidden = remaining <= 2;
+      previous.disabled = gallery.scrollLeft <= 2;
+      next.disabled = gallery.scrollLeft >= remaining - 2;
+    };
+
+    for (const [button, direction] of [[previous, -1], [next, 1]] as const) {
+      button.addEventListener('click', () => {
+        const card = gallery.firstElementChild;
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+        gallery.scrollBy({ left: direction * (card.clientWidth + gap) });
+      });
+    }
+    gallery.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(gallery);
+    update();
+  }
+</script>
+</body></html>
