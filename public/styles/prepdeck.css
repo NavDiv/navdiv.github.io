@@ -301,3 +301,36 @@ h2 {font-weight:650;letter-spacing:-.033em}
   color:var(--heading);
 }
 .preview-caption h3,.features article h3 {color:var(--heading);font-weight:650}
+
+/* Let the section colors fall away into the black page. */
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 12%,#46776350,transparent 58%),
+    radial-gradient(ellipse at 19% 108%,#9b5b353b,transparent 53%),
+    linear-gradient(120deg,#1b1a16,#111f1c 58%,#101514);
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 78% 24%,#90c79828,transparent 66%);
+}
+#lab {
+  background:radial-gradient(ellipse at 88% 0%,#1d4b3b80,transparent 68%),linear-gradient(180deg,#0e1815,#080b0a);
+}
+#tags {
+  background:radial-gradient(ellipse at 93% 0%,#73482869,transparent 66%),linear-gradient(180deg,#1a1411,#0c0908);
+}
+#screenshots {
+  background:radial-gradient(ellipse at 90% 0%,#53436870,transparent 65%),linear-gradient(180deg,#17121d,#0c0a10);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before {animation:hero-color-fade 10s ease-in-out both}
+}
+@keyframes hero-color-fade {
+  0% {opacity:.3}
+  55% {opacity:1}
+  100% {opacity:.58}
+}
