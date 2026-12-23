@@ -265,3 +265,21 @@ h2 {font-size:clamp(28px,3.3vw,42px)}
 @media(prefers-reduced-motion:reduce) {
   .nav-links a::after,.gallery-controls button {transition:none}
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .record {animation:record-turn 10s cubic-bezier(.24,.48,.35,1) both}
+  .record-marker {animation:cue-turn 10s cubic-bezier(.24,.48,.35,1) both,cue-pulse 10s ease-in-out both}
+}
+@keyframes record-turn {
+  from {transform:rotate(0)}
+  to {transform:rotate(330deg)}
+}
+@keyframes cue-turn {
+  from {transform:rotate(5deg)}
+  to {transform:rotate(335deg)}
+}
+@keyframes cue-pulse {
+  0%,32%,64% {opacity:.08}
+  16%,48%,80% {opacity:.74}
+  100% {opacity:.28}
+}
