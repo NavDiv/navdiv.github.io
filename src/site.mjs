@@ -6,7 +6,7 @@ export const description = 'Selected software, automation and web projects by Na
 const projects = [
   ['prepdeck', 'PrepDeck'],
   ['accounting-workflow', 'Accounting Workflow'],
-  ['hypnoserver', 'HypnoServer'],
+  ['home-server', 'Home Server'],
   ['divana-music', 'Divana Music']
 ];
 
@@ -21,7 +21,7 @@ const accountingWorkflow = `<div class="accounting-workflow">
   </ol>
 </div>`;
 
-const architecture = `<div class="architecture" aria-label="HypnoServer architecture">
+const architecture = `<div class="architecture" aria-label="Home Server architecture">
   <div class="architecture-access">
     <span><strong>Private access</strong><small>LAN and configured Tailscale access</small></span>
     <span><strong>Administration</strong><small>Key-based SSH</small></span>
@@ -92,13 +92,16 @@ export function body(base) {
             </div>
             ${media([
               { type: 'html', label: 'Workflow', html: accountingWorkflow },
+              { type: 'html', label: 'Overzicht', html: `<iframe class="invoice-frame" title="Overzicht · fictional bookkeeping preview" src="${base}media/accounting-demo.html#overview" sandbox loading="lazy"></iframe>`, caption: 'Fictional dashboard with cash, revenue, profit and open work.' },
+              { type: 'html', label: 'Balans', html: `<iframe class="invoice-frame" title="Balans · fictional bookkeeping preview" src="${base}media/accounting-demo.html#balance" sandbox loading="lazy"></iframe>`, caption: 'Fictional balance sheet showing assets, liabilities and equity.' },
+              { type: 'html', label: 'Winst & verlies', html: `<iframe class="invoice-frame" title="Winst & verlies · fictional bookkeeping preview" src="${base}media/accounting-demo.html#profit" sandbox loading="lazy"></iframe>`, caption: 'Fictional profit and loss report grouped by account.' },
               { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Sample invoice with fictional data" src="${base}media/sample-invoice.html" sandbox loading="lazy"></iframe>`, caption: 'Sample invoice generated with fictional transaction data.' }
             ], base)}
           </article>
 
-          <article class="case case-split reverse" id="hypnoserver" aria-labelledby="hypnoserver-title">
+          <article class="case case-split reverse" id="home-server" aria-labelledby="home-server-title">
             <div class="case-copy">
-              <h3 id="hypnoserver-title">HypnoServer</h3>
+              <h3 id="home-server-title">Home Server</h3>
               <p class="project-type">Self-hosted infrastructure</p>
               <p>I set up a headless Ubuntu server to run a home media library and its supporting services. I manage services with systemd and use key-based SSH for administration.</p>
               <p>The OS and service state live on internal storage. Media lives on a separate drive. Services that need it wait for the mount, so a missing drive cannot silently send media writes to the system disk.</p>
