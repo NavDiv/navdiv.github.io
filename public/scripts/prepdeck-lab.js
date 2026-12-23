@@ -165,7 +165,7 @@ function renderGrid(){
  drawWave($('grid-wave'),d,left,span,beats,now,points);
  drawWave($('grid-overview'),d,0,d?.duration??t.duration,[],now,points,true);
 }
-async function selectGrid(i){selectedList('grid-tracks',i);const job=grid.select(i);setup();await job;}
+async function selectGrid(i){selectedList('grid-tracks',i);const job=grid.select(i);setup();if(await job)prepareScrub(grid.data.buf).catch(console.warn);}
 fillList('grid-tracks',selectGrid);selectedList('grid-tracks',0);
 by('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;setup()}));
 by('[data-choice]').forEach(b=>b.addEventListener('click',()=>{save();choice=b.dataset.choice;beats=baseGrid(tracks[grid.i],choice);points=[];shift=0;$('grid-feedback').value='';updateGrid()}));
@@ -185,29 +185,89 @@ $('check').addEventListener('click',()=>{
 });
 const seekInput=$('grid-seek'),overview=$('grid-overview'),wave=$('grid-wave');
 let scrub=null;
+let scrubModule,scrubNode,scrubBuffer, scrubFrame=0;
+
+function prepareScrub(buffer){
+ const audio=context();
+ if(!buffer||!audio.audioWorklet)return Promise.resolve(null);
+ scrubModule??=audio.audioWorklet.addModule(new URL('./prepdeck-scrub.js?v=1',import.meta.url));
+ return scrubModule.then(()=>{
+  if(grid.data?.buf!==buffer)return null;
+  if(scrubBuffer===buffer)return scrubNode;
+  if(scrubNode){scrubNode.disconnect();scrubNode.port.close()}
+  scrubNode=new AudioWorkletNode(audio,'prepdeck-waveform-scrub',{outputChannelCount:[1]});
+  const level=audio.createGain();
+  level.gain.value=.72;
+  scrubNode.connect(level).connect(audio.destination);
+  const left=buffer.getChannelData(0),right=buffer.getChannelData(Math.min(1,buffer.numberOfChannels-1));
+  const samples=new Float32Array(buffer.length);
+  for(let i=0;i<samples.length;i++)samples[i]=(left[i]+right[i])*.5;
+  scrubNode.port.postMessage({samples},[samples.buffer]);
+  scrubBuffer=buffer;
+  return scrubNode;
+ });
+}
+
+function sendScrub(drag,command,seconds){
+ drag.node?.port.postMessage({command,seconds});
+}
+
 function beginScrub(event){
  if(!event.isPrimary||event.button!==0||scrub)return;
- scrub={pointer:event.pointerId,resume:grid.playing};
+ const control=event.currentTarget;
+ const drag={pointer:event.pointerId,resume:grid.playing,control,x:event.clientX,node:null,moved:false};
+ scrub=drag;
  grid.pause();
- const canvas=event.currentTarget;
- if(canvas===seekInput)return;
+ drag.start=drag.position=grid.pos;
+ if(control===seekInput)return;
  const duration=grid.data?.duration??tracks[grid.i].duration;
- const span=canvas===wave?Math.min(duration,zoom*60/tracks[grid.i].bpm):duration;
- scrub.span=span;
- scrub.left=clamp(grid.pos-span/2,0,duration-span);
- canvas.setPointerCapture(event.pointerId);
- seekWave(event);
+ drag.span=control===wave?Math.min(duration,zoom*60/tracks[grid.i].bpm):duration;
+ drag.left=clamp(grid.pos-drag.span/2,0,duration-drag.span);
+ control.setPointerCapture(event.pointerId);
+ if(control===overview){seekWave(event);return}
+ if(!grid.data)return;
+ const audio=context();
+ Promise.all([audio.resume(),prepareScrub(grid.data.buf)]).then(([,node])=>{
+  if(scrub!==drag||!node)return;
+  drag.node=node;
+  sendScrub(drag,'start',drag.start);
+  sendScrub(drag,'move',drag.position);
+ }).catch(console.warn);
 }
+
 function endScrub(event){
- if(event.pointerId!==scrub?.pointer)return;
- const {resume}=scrub;
+ const drag=scrub;
+ if(event.pointerId!==drag?.pointer)return;
+ cancelAnimationFrame(scrubFrame);
+ scrubFrame=0;
  scrub=null;
- if(resume)grid.play().catch(console.error);
+ sendScrub(drag,'stop');
+ if(drag.control===wave){
+  const rect=wave.getBoundingClientRect();
+  const clickPosition=drag.left+(event.clientX-rect.left)/rect.width*drag.span;
+  grid.seek(!drag.moved&&event.type==='pointerup'?clickPosition:drag.position);
+ }
+ if(drag.resume)grid.play().catch(console.error);
 }
+
 function seekWave(event){
- const rect=event.currentTarget.getBoundingClientRect();
- grid.seek(scrub.left+(event.clientX-rect.left)/rect.width*scrub.span);
+ const drag=scrub;
+ const rect=drag.control.getBoundingClientRect();
+ if(drag.control===overview){
+  grid.seek((event.clientX-rect.left)/rect.width*drag.span);
+  return;
+ }
+ if(!drag.moved&&Math.abs(event.clientX-drag.x)<2)return;
+ drag.moved=true;
+ const duration=grid.data?.duration??tracks[grid.i].duration;
+ drag.position=clamp(drag.start-(event.clientX-drag.x)/rect.width*drag.span,0,Math.max(0,duration-.001));
+ sendScrub(drag,'move',drag.position);
+ if(!scrubFrame)scrubFrame=requestAnimationFrame(()=>{
+  scrubFrame=0;
+  if(scrub===drag)grid.seek(drag.position);
+ });
 }
+
 for(const control of [seekInput,overview,wave]){
  control.addEventListener('pointerdown',beginScrub);
  control.addEventListener('lostpointercapture',endScrub);

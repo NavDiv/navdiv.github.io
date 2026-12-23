@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <title>PrepDeck | Navid Divana</title>
 <meta name="description" content="An experimental macOS track preparation tool for my Rekordbox library."/>
 <link rel="stylesheet" href={base+'styles/prepdeck.css?v=5'}/>
-<script type="module" src={base+'scripts/prepdeck-lab.js?v=5'}></script>
+<script type="module" src={base+'scripts/prepdeck-lab.js?v=6'}></script>
 </head>
 <body class="pd">
 <header class="wrap nav"><a href={base}>← Navid Divana</a><a href="#lab">Try PrepDeck</a></header>
@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <div class="trackhead"><div><h3 id="grid-title">Night Jazz</h3><div id="grid-artist" class="muted">Ketsa</div></div><div class="numbers"><output id="grid-time">00:00.00</output><strong id="grid-bpm">75.9 <small>BPM</small></strong></div></div>
 <div class="waveblock"><canvas id="grid-wave" class="zoom" aria-label="RGB waveform with beatgrid. Click or drag to scrub."></canvas><div class="zoom-controls"><button id="zoom-out" title="Zoom out">−</button><span id="zoom-label">8 beats</span><button id="zoom-in" title="Zoom in">+</button></div><div id="wave-loading" class="loading">Loading audio waveform…</div></div>
 <canvas id="grid-overview" class="overview" aria-label="Track overview. Click or drag to scrub"></canvas>
-<label class="seek-label" for="grid-seek">Playback position <span>Drag across the large waveform to scrub, like scratching a record</span></label><input id="grid-seek" type="range" min="0" max="1" step=".001" value="0"/>
+<label class="seek-label" for="grid-seek">Playback position <span>Drag the large waveform like a record to hear the scrub</span></label><input id="grid-seek" type="range" min="0" max="1" step=".001" value="0"/>
 <div class="transport"><button class="play" id="grid-play">▶ Play</button><button id="metro" aria-pressed="true">Metronome</button><div class="spacer"></div><div class="timing-tools"><div class="offset-tools"><p class="tool-tip" id="offset-tip" hidden><span aria-hidden="true">↓</span> Change the offset here</p><button id="nudge-left" title="Earlier 10 ms; Shift-click for 1 ms">◀</button><output id="shift-value">0 ms</output><button id="nudge-right" title="Later 10 ms; Shift-click for 1 ms">▶</button></div><div class="reset-tools"><p class="tool-tip" id="reset-tip" hidden><span aria-hidden="true">↓</span> Realign the grid here</p><button id="reset-here">Reset here</button></div><button id="undo" title="Undo last edit">↶</button></div></div>
 <p class="tool-tip" id="grid-tip"><span aria-hidden="true">↓</span> Choose a grid here. Play the track and listen for the click that best follows the beat.</p>
 <div class="choice"><span>Grid</span><button data-choice="plain">Plain</button><button data-choice="drums">Drums</button><button data-choice="rb">RB</button><button data-choice="straight">Straight</button><span class="muted right">Loop ∞</span></div>
