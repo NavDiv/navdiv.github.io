@@ -91,20 +91,20 @@ main { margin-inline-start: var(--rail); }
 .portrait {
   position: relative;
   align-self: center;
-  margin-inline: 0 .45rem;
+  margin: 0;
   background: #353345;
   border: 1px solid #8175aa;
   overflow: hidden;
-  aspect-ratio: 1 / 1.10;
+  aspect-ratio: 1;
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: .33rem;
-  background: #746aa8;
-  clip-path: polygon(0 0, 78% 0, 75% 100%, 0 100%, 0 0, 82% 0, 100% 0, 100% 100%, 79% 100%, 82% 0);
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transform: scale(1.09);
+  transform-origin: center bottom;
 }
 .section-bar {
   display: flex;

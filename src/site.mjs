@@ -62,7 +62,7 @@ export function body(base) {
           <div class="intro-copy">
             <h1>Navid Divana</h1>
             <p class="role">Software, automation &amp; education</p>
-            <p class="intro-note">I build software for the work I know firsthand, from preparing DJ sets to running a small business. My background is in cognitive neuroscience, teaching and course design.</p>
+            <p class="intro-note">I build software for the work I know firsthand, from <strong>preparing DJ sets</strong> to <strong>running a small business</strong>. My background is in cognitive neuroscience, teaching and course design.</p>
           </div>
           <figure class="portrait">
             <img src="${base}media/navid-divana.png" width="480" height="480" alt="Portrait of Navid Divana" fetchpriority="high">
@@ -78,7 +78,7 @@ export function body(base) {
                 <h3 id="prepdeck-title">PrepDeck</h3>
                 <p class="project-type">Desktop software for DJs</p>
               </div>
-              <p>I built PrepDeck to prepare tracks for Rekordbox. It brings tagging, tempo analysis, beatgrid review and cue placement into one workflow, including tracks whose tempo changes as they play.</p>
+              <p>I built PrepDeck to prepare tracks for Rekordbox. It combines <strong>track tagging, tempo analysis, beatgrid review and cue placement</strong>. It also helps me grid tracks whose tempo changes as they play.</p>
             </header>
             <a class="text-link" href="${base}prepdeck/">Explore PrepDeck <span aria-hidden="true">→</span></a>
           </article>
@@ -87,8 +87,8 @@ export function body(base) {
             <div class="case-copy">
               <h3 id="accounting-workflow-title">Accounting Workflow</h3>
               <p class="project-type">AI-assisted business automation</p>
-              <p>I built this accounting workflow for my DJ and teaching business. It uses Google Sheets, Apps Script and a Node.js invoice generator to connect invoices, ledger entries and bank imports.</p>
-              <p>An assistant can gather billing details from previous records and calendar entries. The workflow numbers the invoice, checks that the booking balances and prepares a Gmail draft for my review.</p>
+              <p>I built this accounting workflow for my DJ and teaching business. It connects <strong>invoices, ledger entries and bank imports</strong> using Google Sheets, Apps Script and a Node.js invoice generator.</p>
+              <p>An assistant can gather billing details from previous records and calendar entries. The workflow numbers the invoice, checks that the ledger entry balances and <strong>prepares a Gmail draft for my review</strong>.</p>
             </div>
             ${media([
               { type: 'html', label: 'Workflow', html: accountingWorkflow },
@@ -103,8 +103,8 @@ export function body(base) {
             <div class="case-copy">
               <h3 id="home-server-title">Home Server</h3>
               <p class="project-type">Self-hosted infrastructure</p>
-              <p>I set up a headless Ubuntu server to run a home media library and its supporting services. I manage services with systemd and use key-based SSH for administration.</p>
-              <p>The OS and service state live on internal storage. Media lives on a separate drive. Services that need it wait for the mount, so a missing drive cannot silently send media writes to the system disk.</p>
+              <p>I set up a headless Ubuntu server to run a home media library and its supporting services. I manage services with <strong>systemd</strong> and administer the server over <strong>key-based SSH</strong>.</p>
+              <p>The operating system and service data live on internal storage. Media lives on a separate drive. Services that write media <strong>wait for that drive to mount</strong>, so a missing drive won’t send those writes to the system disk.</p>
             </div>
             ${media([{ type: 'html', html: architecture, caption: 'Logical architecture of the home server.' }], base)}
           </article>
@@ -113,7 +113,7 @@ export function body(base) {
             <div class="case-copy">
               <h3 id="divana-music-title">Divana Music</h3>
               <p class="project-type">AI-assisted web design and development</p>
-              <p>I used AI tools while designing and building the website for my DJ lessons. The site gives students a way to see how I teach, compare lesson options and book or get in touch.</p>
+              <p>I designed and built a <strong>website for my DJ lessons</strong> with AI-assisted development. Prospective students can see how I teach, compare lessons and book a session or get in touch.</p>
               <a class="text-link" href="https://divanamusic.com/">Visit Divana Music <span aria-hidden="true">↗</span></a>
             </div>
             ${media([{
@@ -129,8 +129,8 @@ export function body(base) {
           <div class="about-grid">
             <p class="about-lead">Research, teaching and hands-on development.</p>
             <div>
-              <p>I have an MSc in Brain &amp; Cognition from Erasmus University Rotterdam and worked as a neuropsychology research assistant at AMC Amsterdam. My research involved experimental design, programming tasks and analysing data.</p>
-              <p>I’ve taught Dutch as a second language, coached job seekers and co-developed an online DJ course with more than 70 video lessons. Teaching has given me practice in breaking technical material down and adapting it to what people already know.</p>
+              <p>I have an <strong>MSc in Brain &amp; Cognition</strong> from Erasmus University Rotterdam and worked as a neuropsychology research assistant at AMC Amsterdam. My research involved experimental design, programming tasks and analysing data.</p>
+              <p>I’ve taught Dutch as a second language, coached job seekers and co-developed an <strong>online DJ course with more than 70 video lessons</strong>. Teaching has given me practice in breaking technical material down and adapting it to what people already know.</p>
               <div class="contact-links" id="contact">
                 <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
                 <a href="https://www.linkedin.com/in/naviddiv/">LinkedIn <span aria-hidden="true">↗</span></a>
