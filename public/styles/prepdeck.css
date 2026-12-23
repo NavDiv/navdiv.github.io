@@ -334,3 +334,11 @@ h2 {font-weight:650;letter-spacing:-.033em}
   55% {opacity:1}
   100% {opacity:.58}
 }
+
+:root {--paper:#0c0d0e}
+body {
+  background:
+    linear-gradient(90deg,transparent 0%,var(--paper) 22% 78%,transparent 100%),
+    repeating-radial-gradient(circle at 100% 0%,#d1e4db0b 0 1px,transparent 1px 15px),
+    var(--paper);
+}
