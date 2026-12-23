@@ -132,14 +132,12 @@ function setup(){
  if(mode==='reset'){const j=Math.floor(beats.length/8)*4;beats=beats.map((v,i)=>gridTime(v+(i>=j?.135:0)))}
  $('task').textContent=mode==='compare'?'Switch between Plain, Drums, RB and Straight while listening. Which click best matches the rhythm?':mode==='shift'?'The entire grid is 80 ms early. Use ◀ / ▶ to shift it until the metronome matches the track.': 'The grid slips halfway through the loop. Find the drift, place the playhead on a transient and click Reset here.';
  $('grid-tip').hidden=mode!=='compare';
- $('timing-tip').hidden=mode==='compare';
- $('timing-tip-text').textContent=mode==='shift'
-  ? 'Change the offset here. Each arrow moves the whole grid by 10 ms. Hold Shift for 1 ms.'
-  : 'Realign the grid here. Scrub to the beat that slips, then press Reset here.';
- const tip=mode==='compare'?$('grid-tip'):$('timing-tip');
+ $('offset-tip').hidden=mode!=='shift';
+ $('reset-tip').hidden=mode!=='reset';
+ const tip=$(mode==='compare'?'grid-tip':mode==='shift'?'offset-tip':'reset-tip');
  tip.getAnimations().forEach(animation=>animation.cancel());
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  tip.animate([{opacity:.55,transform:'translateY(-4px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'});
+  tip.animate([{opacity:.55},{opacity:1}],{duration:280,easing:'ease-out'});
  }
  $('jump-drift').hidden=mode!=='reset';$('grid-feedback').value='';grid.pause();grid.seek(0);updateGrid();
 }
@@ -177,16 +175,20 @@ $('check').addEventListener('click',()=>{
  const r=ref(tracks[grid.i]),errors=r.map((v,i)=>Math.abs(v-(beats[i]??(v+1)))*1000),avg=errors.reduce((a,b)=>a+b,0)/r.length,max=Math.max(...errors);
  $('grid-feedback').value=avg<12&&max<30?'Aligned! The grid follows the reference.':('Average error: '+Math.round(avg)+' ms. '+(mode==='compare'?'Try another grid.':mode==='shift'?'Keep nudging and listening.':'Reset at the drift transient.'));
 });
-const seekInput=$('grid-seek'),overview=$('grid-overview');
+const seekInput=$('grid-seek'),overview=$('grid-overview'),wave=$('grid-wave');
 let scrub=null;
 function beginScrub(event){
  if(!event.isPrimary||event.button!==0||scrub)return;
  scrub={pointer:event.pointerId,resume:grid.playing};
  grid.pause();
- if(event.currentTarget===overview){
-  overview.setPointerCapture(event.pointerId);
-  seekOverview(event);
- }
+ const canvas=event.currentTarget;
+ if(canvas===seekInput)return;
+ const duration=grid.data?.duration??tracks[grid.i].duration;
+ const span=canvas===wave?Math.min(duration,zoom*60/tracks[grid.i].bpm):duration;
+ scrub.span=span;
+ scrub.left=clamp(grid.pos-span/2,0,duration-span);
+ canvas.setPointerCapture(event.pointerId);
+ seekWave(event);
 }
 function endScrub(event){
  if(event.pointerId!==scrub?.pointer)return;
@@ -194,24 +196,29 @@ function endScrub(event){
  scrub=null;
  if(resume)grid.play().catch(console.error);
 }
-function seekOverview(event){
- const rect=overview.getBoundingClientRect();
- const duration=grid.data?.duration??tracks[grid.i].duration;
- grid.seek((event.clientX-rect.left)/rect.width*duration);
+function seekWave(event){
+ const rect=event.currentTarget.getBoundingClientRect();
+ grid.seek(scrub.left+(event.clientX-rect.left)/rect.width*scrub.span);
 }
-for(const control of [seekInput,overview]){
+for(const control of [seekInput,overview,wave]){
  control.addEventListener('pointerdown',beginScrub);
  control.addEventListener('lostpointercapture',endScrub);
 }
 window.addEventListener('pointerup',endScrub);
 window.addEventListener('pointercancel',endScrub);
-overview.addEventListener('pointermove',event=>{
- if(overview.hasPointerCapture(event.pointerId))seekOverview(event);
-});
+for(const canvas of [overview,wave]){
+ canvas.addEventListener('pointermove',event=>{
+  if(scrub?.pointer===event.pointerId&&canvas.hasPointerCapture(event.pointerId))seekWave(event);
+ });
+}
 seekInput.addEventListener('input',event=>grid.seek(Number(event.currentTarget.value)));
-function clickSeek(canvas,player,windowed=false){canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;
- const t=tracks[player.i],duration=player.data?.duration??t.duration,span=Math.min(duration,zoom*60/t.bpm),left=clamp(player.pos-span/2,0,Math.max(0,duration-span));player.seek(windowed?left+f*span:f*duration)})}
-clickSeek($('grid-wave'),grid,true);
+function clickSeek(canvas,player){
+ canvas.addEventListener('click',event=>{
+  const rect=canvas.getBoundingClientRect();
+  const duration=player.data?.duration??tracks[player.i].duration;
+  player.seek((event.clientX-rect.left)/rect.width*duration);
+ });
+}
 $('zoom-in').addEventListener('click',()=>{zoom=Math.max(2,zoom/2);renderGrid()});$('zoom-out').addEventListener('click',()=>{zoom=Math.min(32,zoom*2);renderGrid()});
 const groups={Genre:['Jazz','Hip-hop','Funk','Electronic','House'],Character:['Groovy','Mellow','Warm','Driving','Danceable'],Sound:['Instrumental','Vocals','Live drums','Synths']};
 const states=tracks.map(t=>({tags:new Set(t.tags),energy:t.energy,approved:false}));
