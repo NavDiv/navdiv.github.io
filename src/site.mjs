@@ -63,7 +63,7 @@ export function body(base) {
           <div class="intro-copy">
             <h1>Navid Divana</h1>
             <p class="role">Professional DJ, DJ instructor &amp; software developer</p>
-            <p class="intro-note">I’m an Amsterdam-based <strong>professional DJ and DJ instructor</strong>. I perform at events, teach DJ lessons and workshops, and <strong>teach Dutch</strong> as a second language. I also <strong>build software</strong> for the work I know firsthand, from preparing DJ sets to running a small business.</p>
+            <p class="intro-note">I’m an Amsterdam-based <strong>professional DJ and DJ instructor</strong>. I perform at events, teach DJ lessons and workshops, and co-developed an <strong>online course for Ecstatic Dance DJs</strong>. I also <strong>teach Dutch</strong> as a second language and <strong>build software</strong> for the work I know firsthand.</p>
           </div>
           <figure class="portrait">
             <img src="${base}media/navid-divana.png" width="480" height="480" alt="Portrait of Navid Divana" fetchpriority="high">
@@ -131,8 +131,9 @@ export function body(base) {
             <p class="about-lead">DJ performance, education and software development.</p>
             <div>
               <p>I have an <strong>MSc in Brain &amp; Cognition</strong> from Erasmus University Rotterdam and worked as a neuropsychology research assistant at AMC Amsterdam. My research involved experimental design, programming tasks and analysing data.</p>
-              <p>Through Divana Music, I <strong>perform professionally as a DJ</strong> and teach <strong>one-to-one DJ lessons and workshops</strong>. I also co-developed an <strong>online DJ course with more than 70 video lessons</strong>.</p>
+              <p>Through Divana Music, I perform at events and give <strong>one-to-one DJ lessons</strong> online and in Amsterdam, as well as workshops. I’m also a co-developer and instructor of the Ecstatic DJ course, a programme with <strong>more than 70 video lessons</strong> tailored to Ecstatic Dance DJs.</p>
               <p>I teach <strong>Dutch as a second language</strong> and have coached job seekers. Across those roles, I adapt lessons to what each learner already knows and what they want to achieve.</p>
+              <p>My software projects grow out of my own daily workflows. <strong>PrepDeck</strong> helps me prepare tracks for Rekordbox, while my accounting tools automate repetitive invoicing and bookkeeping tasks.</p>
               <p><strong>Languages</strong><br>Fluent in Dutch, English and Farsi. Professional working proficiency in German.</p>
               <div class="contact-links" id="contact">
                 <a href="mailto:navid@divanamusic.com">navid@divanamusic.com</a>
