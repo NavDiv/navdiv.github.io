@@ -30,7 +30,7 @@ function resetGridAt(g, playhead) {
 const $=id=>document.getElementById(id);
 const by=(q,root=document)=>Array.from(root.querySelectorAll(q));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const trackGain=i=>.72*Math.pow(10,(tracks[i].title==='Electro House Loop'?-3:0)/20);
+const trackGain=i=>.72*Math.pow(10,(tracks[i].title==='Electro House Loop'?-5:0)/20);
 const format=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0');
 let ctx;
 function context(){return ctx??=new (window.AudioContext||window.webkitAudioContext)()}
@@ -327,6 +327,6 @@ fillList('tag-tracks',selectTags);
 $('tag-restore').addEventListener('click',()=>{const t=tracks[tags.i];states[tags.i]={tags:new Set(t.tags),energy:t.energy,approved:false};$('tag-feedback').value='Suggestions restored.';renderTags()});
 $('tag-save').addEventListener('click',()=>{states[tags.i].approved=true;const count=states.filter(x=>x.approved).length;const next=states.findIndex((s,i)=>i!==tags.i&&!s.approved);if(next>=0)selectTags(next);else renderTags();$('tag-feedback').value=count===tracks.length?'All three tracks reviewed.':count+' of 3 reviewed. Next track selected.'});
 clickSeek($('tag-wave'),tags);
-for(const t of tracks){const li=document.createElement('li'),a=document.createElement('a'),l=document.createElement('a');a.textContent=t.title+' — '+t.artist;a.href=t.source;l.textContent=t.license;l.href=t.licenseUrl;li.append(a,' · ',l,t.title==='Electro House Loop'?' · excerpt looped for practice; playback gain reduced by 3 dB.':' · excerpt looped for practice; audio otherwise unchanged.');$('credits').append(li)}
+for(const t of tracks){const li=document.createElement('li'),a=document.createElement('a'),l=document.createElement('a');a.textContent=t.title+' — '+t.artist;a.href=t.source;l.textContent=t.license;l.href=t.licenseUrl;li.append(a,' · ',l,t.title==='Electro House Loop'?' · excerpt looped for practice; playback gain reduced by 5 dB.':' · excerpt looped for practice; audio otherwise unchanged.');$('credits').append(li)}
 new ResizeObserver(renderGrid).observe($('grid-wave'));new ResizeObserver(renderTagWave).observe($('tag-wave'));
 setup();selectGrid(0);selectTags(0);
