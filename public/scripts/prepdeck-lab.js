@@ -30,6 +30,7 @@ function resetGridAt(g, playhead) {
 const $=id=>document.getElementById(id);
 const by=(q,root=document)=>Array.from(root.querySelectorAll(q));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const trackGain=i=>.72*Math.pow(10,(tracks[i].title==='Electro House Loop'?-3:0)/20);
 const format=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0');
 let ctx;
 function context(){return ctx??=new (window.AudioContext||window.webkitAudioContext)()}
@@ -58,12 +59,29 @@ async function loadTrack(i){
   return {buf,fps,detail,index:indexWave(buf),duration:buf.duration};
  })();cache.set(i,job);job.catch(()=>cache.delete(i));return job;
 }
-function drawWave(canvas,track,start,span,beats=[],head=null,points=[],overview=false){
+function drawWave(canvas,track,start,span,beats=[],head=null,points=[],overview=false,duration=track?.duration){
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
  const d=Math.min(2,window.devicePixelRatio||1),px=Math.round(w*d),py=Math.round(h*d);
  if(canvas.width!==px||canvas.height!==py){canvas.width=px;canvas.height=py}
  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle='#050609';c.fillRect(0,0,w,h);
  const x=t=>(t-start)/span*w,mid=h/2;
+ // Keep the zoomed view centered even at the edges of the excerpt.
+ // Show a faint center line and extrapolated beat marks in the empty padding.
+ if(!overview&&duration>0){
+  c.fillStyle='#414650';
+  if(start<0)c.fillRect(0,mid,clamp(x(0),0,w),1);
+  if(start+span>duration){const end=clamp(x(duration),0,w);c.fillRect(end,mid,w-end,1)}
+  if(beats.length>1){
+   const firstStep=beats[1]-beats[0],lastStep=beats.at(-1)-beats.at(-2);
+   const mark=(time,index)=>{
+    const pos=x(time);if(pos<0||pos>w)return;
+    const one=index%4===0;c.fillStyle=one?'#734044':'#ffffff32';
+    c.fillRect(pos-(one?1:.4),0,one?2:.8,h);
+   };
+   if(firstStep>0)for(let t=beats[0]-firstStep,i=-1;t>=start;t-=firstStep,i--)if(t<0)mark(t,i);
+   if(lastStep>0)for(let t=beats.at(-1)+lastStep,i=beats.length;t<=start+span;t+=lastStep,i++)if(t>=duration)mark(t,i);
+  }
+ }
  if(track){
   const scale=h*.44/Math.max(.35,track.index.peak);
   drawSampleColumns(track.index,start,span,w,px,(left,width,lo,hi,t)=>{
@@ -97,7 +115,7 @@ function player(prefix,render){
  finally{if(token===seq){button.disabled=false;if(data)button.textContent='▶ Play';render()}}},
  async play(){if(!data){if(!await api.select(i))return}if(active&&active!==api)active.pause();const token=seq,c=context();await c.resume();
  if(playing||token!==seq||!data)return;active=api;const when=c.currentTime+.035;anchor=when-pos;
- src=c.createBufferSource();src.buffer=data.buf;src.loop=true;const gain=c.createGain();gain.gain.value=.72;src.connect(gain).connect(c.destination);src.start(when,pos);playing=true;
+ src=c.createBufferSource();src.buffer=data.buf;src.loop=true;const gain=c.createGain();gain.gain.value=trackGain(i);src.connect(gain).connect(c.destination);src.start(when,pos);playing=true;
  api.syncMetro(when,pos);button.textContent='Ⅱ Pause';const tick=()=>{if(!playing)return;render();raf=requestAnimationFrame(tick)};tick()},
  pause(){if(playing)pos=api.pos;playing=false;cancelAnimationFrame(raf);if(src){try{src.stop()}catch{}src.disconnect();src=null}if(metroSrc){try{metroSrc.stop()}catch{}metroSrc.disconnect();metroSrc=null}if(active===api)active=null;if(!button.disabled)button.textContent='▶ Play';render()},
  seek(p){const was=playing;api.pause();pos=clamp(p,0,Math.max(0,(data?.duration??tracks[i].duration)-.001));render();if(was)api.play()},
@@ -161,8 +179,8 @@ function renderGrid(){
  if($('grid-title').textContent!==t.title){$('grid-title').textContent=t.title;}const artist=t.artist+' · '+t.style;if($('grid-artist').textContent!==artist)$('grid-artist').textContent=artist;const bpm=t.bpm.toFixed(1)+' <small>BPM</small>';if($('grid-bpm').innerHTML!==bpm)$('grid-bpm').innerHTML=bpm;
  $('grid-time').value=format(now);$('grid-seek').max=d?.duration??t.duration;$('grid-seek').value=now;
  $('wave-loading').hidden=!!d;$('wave-loading').textContent=$('grid-play').disabled?'Loading audio waveform…':'Audio unavailable. Click Play to retry.';
- $('zoom-label').textContent=zoom+' beats';const duration=d?.duration??t.duration,span=Math.min(duration,zoom*60/t.bpm),left=clamp(now-span/2,0,Math.max(0,duration-span));
- drawWave($('grid-wave'),d,left,span,beats,now,points);
+ $('zoom-label').textContent=zoom+' beats';const duration=d?.duration??t.duration,span=Math.min(duration,zoom*60/t.bpm),left=now-span/2;
+ drawWave($('grid-wave'),d,left,span,beats,now,points,false,duration);
  drawWave($('grid-overview'),d,0,d?.duration??t.duration,[],now,points,true);
 }
 async function selectGrid(i){selectedList('grid-tracks',i);const job=grid.select(i);setup();if(await job)prepareScrub(grid.data.buf).catch(console.warn);}
@@ -197,7 +215,7 @@ function prepareScrub(buffer){
   if(scrubNode){scrubNode.disconnect();scrubNode.port.close()}
   scrubNode=new AudioWorkletNode(audio,'prepdeck-waveform-scrub',{outputChannelCount:[1]});
   const level=audio.createGain();
-  level.gain.value=.72;
+  level.gain.value=trackGain(grid.i);
   scrubNode.connect(level).connect(audio.destination);
   const left=buffer.getChannelData(0),right=buffer.getChannelData(Math.min(1,buffer.numberOfChannels-1));
   const samples=new Float32Array(buffer.length);
@@ -222,7 +240,7 @@ function beginScrub(event){
  if(control===seekInput)return;
  const duration=grid.data?.duration??tracks[grid.i].duration;
  drag.span=control===wave?Math.min(duration,zoom*60/tracks[grid.i].bpm):duration;
- drag.left=clamp(grid.pos-drag.span/2,0,duration-drag.span);
+ drag.left=control===wave?grid.pos-drag.span/2:0;
  control.setPointerCapture(event.pointerId);
  if(control===overview){seekWave(event);return}
  if(!grid.data)return;
@@ -309,6 +327,6 @@ fillList('tag-tracks',selectTags);
 $('tag-restore').addEventListener('click',()=>{const t=tracks[tags.i];states[tags.i]={tags:new Set(t.tags),energy:t.energy,approved:false};$('tag-feedback').value='Suggestions restored.';renderTags()});
 $('tag-save').addEventListener('click',()=>{states[tags.i].approved=true;const count=states.filter(x=>x.approved).length;const next=states.findIndex((s,i)=>i!==tags.i&&!s.approved);if(next>=0)selectTags(next);else renderTags();$('tag-feedback').value=count===tracks.length?'All three tracks reviewed.':count+' of 3 reviewed. Next track selected.'});
 clickSeek($('tag-wave'),tags);
-for(const t of tracks){const li=document.createElement('li'),a=document.createElement('a'),l=document.createElement('a');a.textContent=t.title+' — '+t.artist;a.href=t.source;l.textContent=t.license;l.href=t.licenseUrl;li.append(a,' · ',l,' · excerpt looped for practice; audio otherwise unchanged.');$('credits').append(li)}
+for(const t of tracks){const li=document.createElement('li'),a=document.createElement('a'),l=document.createElement('a');a.textContent=t.title+' — '+t.artist;a.href=t.source;l.textContent=t.license;l.href=t.licenseUrl;li.append(a,' · ',l,t.title==='Electro House Loop'?' · excerpt looped for practice; playback gain reduced by 3 dB.':' · excerpt looped for practice; audio otherwise unchanged.');$('credits').append(li)}
 new ResizeObserver(renderGrid).observe($('grid-wave'));new ResizeObserver(renderTagWave).observe($('tag-wave'));
 setup();selectGrid(0);selectTags(0);
