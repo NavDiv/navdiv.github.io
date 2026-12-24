@@ -154,7 +154,8 @@ h1 { font-size:clamp(49px,7vw,100px);line-height:.98;font-weight:700;letter-spac
 .features article { border-color:var(--paper-line) }
 .feature-detail span { color:#274439;background:#e6ece2;border-color:#bacbbc;font-size:14px }
 .about a { font-weight:700;text-decoration:underline;text-underline-offset:3px }
-a:focus-visible,.screenshot-list:focus-visible,.hero a:focus-visible { outline-color:#c9efab }
+a:focus-visible { outline:2px solid #386a51;outline-offset:3px }
+.hero a:focus-visible { outline-color:#c9efab }
 @media(max-width:700px) {
   .hero { min-height:440px;align-items:flex-end }
   .hero-art { top:0;right:-25%;width:100%;transform:none;opacity:.45 }
@@ -254,7 +255,8 @@ h2 {font-size:clamp(28px,3.3vw,42px)}
   #lab,#tags,#screenshots {scroll-margin-top:93px}
 }
 @media(prefers-reduced-motion:reduce) {
-  .nav-links a::after,}
+  .nav-links a::after {transition:none}
+}
 
 @media (prefers-reduced-motion:no-preference) {
   .record {animation:record-turn 10s cubic-bezier(.24,.48,.35,1) both}

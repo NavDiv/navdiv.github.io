@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>PrepDeck | Navid Divana</title>
 <meta name="description" content="An experimental macOS track preparation tool for my Rekordbox library."/>
-<link rel="stylesheet" href={base+'styles/prepdeck.css?v=14'}/>
+<link rel="stylesheet" href={base+'styles/prepdeck.css?v=15'}/>
 <script type="module" src={base+'scripts/prepdeck-lab.js?v=6'}></script>
 <style is:global>
 .key-phrase { color:#fff }
@@ -80,7 +80,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <div class="gallery-heading">
     <div><h2>Inside the app</h2></div>
   </div>
-  <ul class="screenshot-list" tabindex="0" aria-label="Screenshot previews">
+  <ul class="screenshot-list" aria-label="Screenshot previews">
     {previews.map(({ title, description }, index) => (
       <li class="screenshot-card">
         <button class:list={['screen-shot', ['grid-shot','tag-shot','mix-shot'][index]]} type="button" aria-label={`Enlarge ${title}`} data-shot={title}>
