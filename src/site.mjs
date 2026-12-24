@@ -63,7 +63,7 @@ export function body(base) {
           <div class="intro-copy">
             <h1>Navid Divana</h1>
             <p class="role">Professional DJ, DJ instructor &amp; software developer</p>
-            <p class="intro-note">I’m an Amsterdam-based <strong>professional DJ and DJ instructor</strong>. I perform at events, teach DJ lessons and workshops, and teach Dutch as a second language. I also build software for the work I know firsthand, from preparing DJ sets to running a small business.</p>
+            <p class="intro-note">I’m an Amsterdam-based <strong>professional DJ and DJ instructor</strong>. I perform at events, teach DJ lessons and workshops, and <strong>teach Dutch</strong> as a second language. I also <strong>build software</strong> for the work I know firsthand, from preparing DJ sets to running a small business.</p>
           </div>
           <figure class="portrait">
             <img src="${base}media/navid-divana.png" width="480" height="480" alt="Portrait of Navid Divana" fetchpriority="high">
