@@ -64,10 +64,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <section class="section screenshots" id="screenshots">
   <div class="gallery-heading">
     <div><h2>Inside the app</h2><p>PrepDeck screenshots coming soon.</p></div>
-    <div class="gallery-controls" hidden>
-      <button type="button" data-gallery-prev aria-label="Previous screenshot">←</button>
-      <button type="button" data-gallery-next aria-label="Next screenshot">→</button>
-    </div>
   </div>
   <ul class="screenshot-list" tabindex="0" aria-label="Screenshot previews">
     {previews.map(({ title, description }) => (
@@ -114,30 +110,5 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     updateLocation();
   }
 
-  const gallery = document.querySelector<HTMLElement>('.screenshot-list');
-  const controls = document.querySelector<HTMLElement>('.gallery-controls');
-  const previous = document.querySelector<HTMLButtonElement>('[data-gallery-prev]');
-  const next = document.querySelector<HTMLButtonElement>('[data-gallery-next]');
-
-  if (gallery && controls && previous && next) {
-    const update = () => {
-      const remaining = gallery.scrollWidth - gallery.clientWidth;
-      controls.hidden = remaining <= 2;
-      previous.disabled = gallery.scrollLeft <= 2;
-      next.disabled = gallery.scrollLeft >= remaining - 2;
-    };
-
-    for (const [button, direction] of [[previous, -1], [next, 1]] as const) {
-      button.addEventListener('click', () => {
-        const card = gallery.firstElementChild;
-        if (!card) return;
-        const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
-        gallery.scrollBy({ left: direction * (card.clientWidth + gap) });
-      });
-    }
-    gallery.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(gallery);
-    update();
-  }
 </script>
 </body></html>
