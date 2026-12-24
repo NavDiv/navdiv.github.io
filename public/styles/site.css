@@ -340,3 +340,26 @@ main { margin-inline-start: var(--rail); }
   .gallery-nav button { flex:1 0 auto; padding-inline:.4rem; }
   .service-grid > div { overflow-wrap:anywhere; }
 }
+
+/* Collapse the portfolio navigation only when the header gets narrow. */
+.menu-toggle { display:none; }
+@media (max-width:37rem) {
+  .rail.menu-ready { padding-bottom:.8rem; }
+  .rail.menu-ready .menu-toggle {
+    display:inline-flex;flex-direction:column;justify-content:center;align-items:center;
+    gap:5px;width:44px;height:44px;margin-left:auto;
+    color:var(--lavender);background:transparent;border:1px solid #555364;border-radius:4px;
+  }
+  .menu-toggle span { display:block;width:20px;height:2px;background:currentColor; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { visibility:hidden; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .menu-toggle:focus-visible { outline-color:var(--lavender); }
+  .rail.menu-ready .navigation { display:none; }
+  .rail.menu-ready.menu-open .navigation {
+    display:flex;flex-direction:column;align-items:stretch;gap:0;flex-basis:100%;
+    padding-top:.35rem;border-top:1px solid #444351;
+  }
+  .rail.menu-ready .navigation ul { display:block; }
+  .rail.menu-ready .navigation a { display:flex;align-items:center;min-height:44px;padding:.45rem 0; }
+}

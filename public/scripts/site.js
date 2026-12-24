@@ -42,3 +42,26 @@ function setActiveLocation() {
 }
 window.addEventListener('hashchange', setActiveLocation);
 setActiveLocation();
+
+const rail = document.querySelector('.rail');
+const menuToggle = rail?.querySelector('.menu-toggle');
+const menu = rail?.querySelector('#portfolio-navigation');
+if (rail && menuToggle && menu) {
+  const narrow = matchMedia('(max-width:37rem)');
+  function setMenu(open) {
+    rail.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  rail.classList.add('menu-ready');
+  menuToggle.hidden = false;
+  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  rail.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  narrow.addEventListener('change', () => setMenu(false));
+}

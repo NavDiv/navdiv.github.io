@@ -30,7 +30,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 .shot-dialog { width:min(94vw,1150px);max-height:92dvh;overflow:auto;padding:14px;background:#15121b;color:#f0f1ed;border:1px solid #51485e;border-radius:8px }
 .shot-dialog:has(.tag-shot) { width:min(94vw,530px) }
 .shot-dialog::backdrop { background:#000c }
-.shot-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px }
+.shot-heading { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px }
+.shot-actions { display:flex;align-items:center;gap:6px;flex-shrink:0 }
+.shot-actions button { min-height:40px }
+.shot-viewport { min-width:0 }
+.shot-viewport.is-zoomed { overflow:auto;max-height:calc(92dvh - 78px);overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-color:#868098 #15121b }
+.shot-viewport.is-zoomed .shot-image { width:max(200%,820px) }
+.shot-viewport:focus-visible { outline:2px solid #c7b5ee;outline-offset:2px }
 </style>
 </head>
 <body class="pd">
@@ -90,7 +96,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       </li>
     ))}
   </ul>
-  <dialog class="shot-dialog" aria-labelledby="shot-title"><div class="shot-heading"><h3 id="shot-title"></h3><form method="dialog"><button autofocus>Close</button></form></div><div class="shot-image"></div></dialog>
+  <dialog class="shot-dialog" aria-labelledby="shot-title">
+    <div class="shot-heading"><h3 id="shot-title"></h3><div class="shot-actions"><button type="button" class="shot-zoom" aria-pressed="false" aria-controls="shot-viewport" hidden>Zoom in +</button><form method="dialog"><button autofocus>Close</button></form></div></div>
+    <div class="shot-viewport" id="shot-viewport" role="region" aria-label="Screenshot"><div class="shot-image"></div></div>
+  </dialog>
 </section>
 <section class="section features" id="features">
 <h2>What you can do</h2>
@@ -130,6 +139,21 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   const viewer = document.querySelector<HTMLDialogElement>('.shot-dialog');
   if (viewer) {
+    const viewport = viewer.querySelector<HTMLElement>('.shot-viewport');
+    const zoom = viewer.querySelector<HTMLButtonElement>('.shot-zoom');
+    const setZoom = (active: boolean) => {
+      if (!viewport || !zoom) return;
+      viewport.classList.toggle('is-zoomed', active);
+      zoom.setAttribute('aria-pressed', String(active));
+      zoom.textContent = active ? 'Zoom out −' : 'Zoom in +';
+      if (active) viewport.tabIndex = 0;
+      else {
+        viewport.removeAttribute('tabindex');
+        viewport.scrollLeft = viewport.scrollTop = 0;
+      }
+    };
+    zoom?.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+    viewer.addEventListener('close', () => setZoom(false));
     document.querySelectorAll<HTMLButtonElement>('[data-shot]').forEach(button => {
       button.addEventListener('click', () => {
         const image = button.querySelector('img');
@@ -139,6 +163,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         title.textContent = button.dataset.shot ?? '';
         frame.className = `shot-image ${button.classList[1]}`;
         frame.replaceChildren(image.cloneNode());
+        setZoom(false);
+        if (zoom) zoom.hidden = button.classList.contains('tag-shot');
         viewer.showModal();
       });
     });

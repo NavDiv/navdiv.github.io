@@ -45,7 +45,8 @@ export function body(base) {
     <a class="skip" href="#main">Skip to content</a>
     <aside class="rail">
       <a class="wordmark" href="#top" aria-label="Navid Divana, home">Navid<br> Divana</a>
-      <nav class="navigation" aria-label="Portfolio">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="portfolio-navigation" hidden><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <nav class="navigation" id="portfolio-navigation" aria-label="Portfolio">
         <ul class="project-links">
           ${projects.map(([id, name]) => `<li><a href="${id === 'prepdeck' ? base + 'prepdeck/' : '#' + id}">${name}</a></li>`).join('')}
         </ul>
