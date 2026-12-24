@@ -1,6 +1,3 @@
-import { mountBeatgrid } from './beatgrid.js';
-
-document.querySelectorAll('[data-beatgrid]').forEach(mountBeatgrid);
 
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const nav = gallery.querySelector('[data-gallery-nav]');
@@ -39,7 +36,7 @@ if (dialog?.showModal) {
 const navLinks = [...document.querySelectorAll('.navigation a')];
 function setActiveLocation() {
   navLinks.forEach((link) => {
-    if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+    if (link.hash && link.hash === location.hash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }

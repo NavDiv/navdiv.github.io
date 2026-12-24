@@ -39,6 +39,17 @@ html{scrollbar-gutter:stable}
 aside,main{min-height:0;overflow:auto;scrollbar-gutter:stable}
 aside{background:linear-gradient(155deg,#2c413a,#202e2a)}
 @media(max-width:415px){.shell{grid-template-rows:minmax(0,1fr)}}
+@media(max-width:520px){
+  .shell {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  aside {display:block;padding:0;scrollbar-gutter:auto}
+  aside strong {display:none}
+  nav {display:flex;overflow-x:auto}
+  nav a {flex:none;padding:11px 9px;font-size:12px}
+  main {padding:10px;scrollbar-gutter:auto}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card {padding:7px}
+  .card small {font-size:11px}
+}
 </style></head>
 <body><div class="shell">
 <aside><strong>Boekhouding</strong><nav aria-label="Demomenu"><a href="#overview" data-view="overview">Overzicht</a><a href="#transactions" data-view="transactions">Mutaties</a><a href="#invoices" data-view="invoices">Facturen</a><a href="#bank" data-view="bank">Bank</a><a href="#profit" data-view="profit">Winst &amp; verlies</a><a href="#balance" data-view="balance">Balans</a><a href="#vat" data-view="vat">Btw</a><a href="#assets" data-view="assets">Vaste activa</a><a href="#ledger" data-view="ledger">Grootboek</a><a href="#year" data-view="year">Jaar &amp; IB</a><a href="#tasks" data-view="tasks">Punten &amp; logboek</a><a href="#settings" data-view="settings">Instellingen</a></nav></aside>

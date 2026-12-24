@@ -342,3 +342,55 @@ body {
     repeating-radial-gradient(circle at 100% 0%,#d1e4db0b 0 1px,transparent 1px 15px),
     var(--paper);
 }
+
+/* Keep the transport and tag editor usable at intermediate widths. */
+.trackhead h3,.track-list strong { overflow-wrap:anywhere }
+.trackhead > div:first-child { min-width:0 }
+.transport button,.choice button,.tag-actions button,.chips button { font-size:13px }
+.transport button,.choice button,.chips button,.zoom-controls button { min-height:34px; min-width:34px }
+.timing-tools { row-gap:8px }
+#tag-lab .tag-actions { margin-bottom:8px }
+@media(max-width:980px) {
+  .tag-layout { grid-template-columns:175px minmax(0,1fr) }
+  .tag-editor { grid-column:1/-1; border-left:0; border-top:1px solid var(--line) }
+  .section-head { flex-wrap:wrap; gap:4px }
+}
+@media(max-width:720px) {
+  .lab-layout,.tag-layout { display:block }
+  .library { border:0; border-bottom:1px solid var(--line); padding:10px }
+  .track-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
+  .track-list button { padding:7px 5px }
+  .track-list strong { font-size:13px }
+  .track-list small { font-size:12px }
+  .library .small { display:none }
+  .library h3 { display:block; margin:0 0 7px }
+  .transport .spacer { display:none }
+  .timing-tools { width:100%; flex-wrap:nowrap; gap:4px }
+  .transport button { padding:6px; min-height:38px }
+  .choice button,.exercise button,.tag-actions button,.chips button { min-height:38px }
+  .exercise-switch button { flex:1 0 auto }
+  .chips button { padding-inline:9px }
+  .nav-links a { min-height:40px }
+  .gallery-heading { align-items:center }
+  .hero-art { opacity:.32 }
+  .hero-copy { min-width:0 }
+  .hero h1 { font-size:clamp(36px,10.6vw,57px) }
+  .zoom-controls button { min-width:34px }
+  .features article { display:block }
+  .feature-detail { justify-content:flex-start; margin-top:10px }
+}
+@media(max-width:380px) {
+  .wrap { padding-inline:12px }
+  .hero { padding:20px }
+  .nav-links { width:100%; justify-content:space-between }
+  .nav .brand { padding-bottom:0 }
+  .track-list strong { font-size:12px }
+  .track-list small { font-size:11px }
+  .choice .right { display:none }
+  .choice { gap:4px }
+  .choice button { padding-inline:5px }
+  .transport output { min-width:44px }
+  .transport button { min-width:30px; padding-inline:4px }
+  .timing-tools { justify-content:space-between }
+  .gallery-heading { flex-wrap:wrap }
+}
