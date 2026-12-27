@@ -367,10 +367,13 @@ main { margin-inline-start: var(--rail); }
   .rail.menu-ready .navigation a { display:flex;align-items:center;min-height:44px;padding:.45rem 0; }
 }
 
-.divana-live-frame {
+.divana-screenshot {
   display: block;
   width: 100%;
-  height: clamp(24rem, 65svh, 36rem);
+  max-height: clamp(24rem, 65svh, 36rem);
+  overflow: auto;
   border: 1px solid var(--line);
   background: #0b0907;
 }
+
+.divana-screenshot img { width: 100%; height: auto; }

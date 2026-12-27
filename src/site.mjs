@@ -123,7 +123,7 @@ export function body(base) {
               <p>I designed and built a <strong>website for my DJ lessons</strong> with AI-assisted development. Prospective students can see how I teach, compare lessons and book a session or get in touch.</p>
               <a class="text-link" href="https://divanamusic.com/">Visit Divana Music <span aria-hidden="true">↗</span></a>
             </div>
-            ${media([{ type: 'html', html: `<iframe class="divana-live-frame" title="Live Divana Music homepage" src="https://divanamusic.com/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>`, caption: 'Scroll through the live Divana Music homepage.' }], base)}
+            ${media([{ type: 'html', html: `<div class="divana-screenshot" role="region" aria-label="Scrollable screenshot of the Divana Music homepage" tabindex="0"><img src="${base}media/divana-full-page.jpg" alt="Full-page screenshot of Divana Music, from the DJ lesson introduction through class options, reviews and contact." loading="lazy" decoding="async"></div>`, caption: 'Scroll to explore the Divana Music homepage screenshot.' }], base)}
           </article>
         </section>
 
