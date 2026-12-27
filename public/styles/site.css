@@ -367,6 +367,8 @@ main { margin-inline-start: var(--rail); }
   .rail.menu-ready .navigation a { display:flex;align-items:center;min-height:44px;padding:.45rem 0; }
 }
 
+#divana-music { align-items: start; }
+
 .divana-screenshot {
   display: block;
   width: 100%;
