@@ -15,10 +15,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="theme-color" content="#191922" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={base + 'media/favicon.svg'} type="image/svg+xml" />
-    <link rel="stylesheet" href={base + 'styles/site.css?v=8'} />
-    <link rel="stylesheet" href={base + 'styles/home-server.css?v=1'} />
-    <script type="module" src={base + 'scripts/site.js?v=3'}></script>
-    <script type="module" src={base + 'scripts/home-server.js?v=1'}></script>
+    <link rel="stylesheet" href={base + 'styles/site.css?v=9'} />
+    <link rel="stylesheet" href={base + 'styles/home-server.css?v=2'} />
+    <script type="module" src={base + 'scripts/site.js?v=4'}></script>
+    <script type="module" src={base + 'scripts/home-server.js?v=2'}></script>
+    <script type="module" src={base + 'scripts/hypno-effects.js?v=1'}></script>
+    <script type="module" src={base + 'scripts/filmclub.js?v=1'}></script>
   </head>
   <body>
     <Fragment set:html={body(base)} />

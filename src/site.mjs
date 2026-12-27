@@ -1,5 +1,7 @@
 import { media } from './components/media.mjs';
-import { filmclubPreview, serverDashboard } from './components/home-server.mjs';
+import { divanaPreview } from './components/divana-preview.mjs';
+import { filmclubPreview } from './components/filmclub.mjs';
+import { serverDashboard } from './components/home-server.mjs';
 
 export const title = 'Navid Divana | Portfolio';
 export const description = 'Portfolio of Navid Divana, an Amsterdam-based professional DJ, DJ instructor, Dutch language teacher and independent software developer.';
@@ -111,7 +113,7 @@ export function body(base) {
             ${media([
               { type: 'html', label: 'Architecture', html: architecture, caption: 'Logical architecture of the home server.' },
               { type: 'html', label: 'Dashboard', html: serverDashboard, caption: 'Scroll through the Hypno status panel with simulated readings.' },
-              { type: 'html', label: 'Filmclub', html: filmclubPreview, caption: 'Explore the Filmclub library, search and ratings with fictional films.' }
+              { type: 'html', label: 'Filmclub', html: filmclubPreview(base), caption: 'Try the Filmclub watchlist, search and star ratings with a sample film library.' }
             ], base)}
           </article>
 
@@ -122,11 +124,7 @@ export function body(base) {
               <p>I designed and built a <strong>website for my DJ lessons</strong> with AI-assisted development. Prospective students can see how I teach, compare lessons and book a session or get in touch.</p>
               <a class="text-link" href="https://divanamusic.com/">Visit Divana Music <span aria-hidden="true">↗</span></a>
             </div>
-            ${media([{
-              type: 'image', label: 'Divana Music homepage', src: 'media/divana-home.jpg',
-              alt: 'Divana Music homepage with a live DJ photograph and an introduction to one-to-one DJ classes',
-              width: 1420, height: 927, caption: 'Divana Music homepage.'
-            }], base)}
+            ${media([{ type: 'html', html: divanaPreview(base), caption: 'Scrollable preview with highlights from the Divana Music homepage.' }], base)}
           </article>
         </section>
 
