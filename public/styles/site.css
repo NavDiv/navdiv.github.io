@@ -213,65 +213,6 @@ main { margin-inline-start: var(--rail); }
 
 #home-server { align-items: start; }
 #home-server .gallery-nav { flex-wrap: wrap; }
-.server-preview {
-  padding: clamp(.85rem, 2.5vw, 1.6rem);
-  border: 1px solid #50495f;
-  background: #20202c;
-  color: #f0eef8;
-}
-.server-preview-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .25rem .75rem;
-  margin-bottom: .85rem;
-}
-.server-preview-header h4 { font-size: 1.2rem; }
-.server-preview-header span, .server-preview small { color: #d5d0e7; font-size: .85rem; }
-.server-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-.server-metrics p { padding: .5rem .65rem; background: #302d43; border: 1px solid #625a83; }
-.server-metrics strong { display: block; font-size: 1.18rem; }
-.server-storage { margin-block: .8rem; }
-.server-storage div { display: flex; justify-content: space-between; gap: .5rem; font-size: .9rem; }
-.server-storage h5 { margin: 0; font-size: inherit; }
-.server-storage meter { display: block; width: 100%; height: .8rem; accent-color: var(--lavender); }
-.server-services, .filmclub-programme { list-style: none; padding: 0; }
-.server-services li {
-  display: flex;
-  justify-content: space-between;
-  gap: .4rem;
-  border-top: 1px solid #514961;
-  padding: .35rem 0;
-  font-size: .92rem;
-}
-.server-services strong { color: #a7e5cd; font-weight: 600; }
-.filmclub-programme { display: grid; gap: .55rem; }
-.filmclub-programme li {
-  display: grid;
-  grid-template-columns: clamp(2.5rem, 10vw, 5rem) minmax(0, 1fr);
-  align-items: center;
-  gap: .75rem;
-  min-height: 4.5rem;
-  background: #302d43;
-  border: 1px solid #625a83;
-}
-.filmclub-art { align-self: stretch; }
-.filmclub-art-blue { background: linear-gradient(155deg, #afb9e4, #536282 48%, #242b48 49%, #161a30); }
-.filmclub-art-gold { background: radial-gradient(circle at 54% 37%, #f9d5a1 0 15%, transparent 16%), linear-gradient(148deg, #9f655a, #502f47 68%, #252039); }
-.filmclub-programme li > div:last-child { padding: .45rem .45rem .45rem 0; }
-.filmclub-programme strong, .filmclub-programme small, .filmclub-programme span { display: block; }
-.filmclub-programme span { color: #d5d0e7; font-size: .88rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  #home-server [data-media-panel]:not([hidden]) .server-preview {
-    animation: server-preview-in .24s ease-out both;
-  }
-  @keyframes server-preview-in {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}
 
 .about { padding-top: clamp(2.9rem, 5vw, 4.7rem); }
 .about-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(1.1rem, 5vw, 4rem); padding-block: 1.6rem clamp(2.5rem, 4.5vw, 4rem); }

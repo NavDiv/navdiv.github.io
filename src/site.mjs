@@ -110,8 +110,8 @@ export function body(base) {
             </div>
             ${media([
               { type: 'html', label: 'Architecture', html: architecture, caption: 'Logical architecture of the home server.' },
-              { type: 'html', label: 'Dashboard', html: serverDashboard, caption: 'Illustrative dashboard with fictional service and storage data.' },
-              { type: 'html', label: 'Filmclub', html: filmclubPreview, caption: 'Filmclub page concept with fictional titles and screening times.' }
+              { type: 'html', label: 'Dashboard', html: serverDashboard, caption: 'Scroll through the Hypno status panel with simulated readings.' },
+              { type: 'html', label: 'Filmclub', html: filmclubPreview, caption: 'Explore the Filmclub library, search and ratings with fictional films.' }
             ], base)}
           </article>
 
