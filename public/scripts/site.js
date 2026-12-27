@@ -33,25 +33,6 @@ if (dialog?.showModal) {
   });
 }
 
-for (const preview of document.querySelectorAll('[data-divana-preview]')) {
-  const viewport = preview.querySelector('[data-divana-window]');
-  const button = preview.querySelector('[data-divana-scroll]');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop < 6;
-
-  function updateButton() {
-    button.textContent = atEnd() ? 'Back to top ↑' : 'Scroll preview ↓';
-  }
-
-  button.addEventListener('click', () => viewport.scrollTo({
-    top: atEnd() ? 0 : viewport.scrollHeight - viewport.clientHeight,
-    behavior: reducedMotion.matches ? 'instant' : 'smooth',
-  }));
-  viewport.addEventListener('scroll', updateButton, { passive: true });
-  updateButton();
-  button.hidden = false;
-}
-
 const navLinks = [...document.querySelectorAll('.navigation a')];
 function setActiveLocation() {
   navLinks.forEach((link) => {

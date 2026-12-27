@@ -1,5 +1,4 @@
 import { media } from './components/media.mjs';
-import { divanaPreview } from './components/divana-preview.mjs';
 import { filmclubPreview } from './components/filmclub.mjs';
 import { serverDashboard } from './components/home-server.mjs';
 
@@ -124,7 +123,7 @@ export function body(base) {
               <p>I designed and built a <strong>website for my DJ lessons</strong> with AI-assisted development. Prospective students can see how I teach, compare lessons and book a session or get in touch.</p>
               <a class="text-link" href="https://divanamusic.com/">Visit Divana Music <span aria-hidden="true">↗</span></a>
             </div>
-            ${media([{ type: 'html', html: divanaPreview(base), caption: 'Scrollable preview with highlights from the Divana Music homepage.' }], base)}
+            ${media([{ type: 'html', html: `<iframe class="divana-live-frame" title="Live Divana Music homepage" src="https://divanamusic.com/" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>`, caption: 'Scroll through the live Divana Music homepage.' }], base)}
           </article>
         </section>
 
