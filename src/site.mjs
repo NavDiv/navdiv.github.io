@@ -1,4 +1,5 @@
 import { media } from './components/media.mjs';
+import { filmclubPreview, serverDashboard } from './components/home-server.mjs';
 
 export const title = 'Navid Divana | Portfolio';
 export const description = 'Portfolio of Navid Divana, an Amsterdam-based professional DJ, DJ instructor, Dutch language teacher and independent software developer.';
@@ -107,7 +108,11 @@ export function body(base) {
               <p>I set up a headless Ubuntu server to run a home media library and its supporting services. I manage services with <strong>systemd</strong> and administer the server over <strong>key-based SSH</strong>.</p>
               <p>The operating system and service data live on internal storage. Media lives on a separate drive. Services that write media <strong>wait for that drive to mount</strong>, so a missing drive won’t send those writes to the system disk.</p>
             </div>
-            ${media([{ type: 'html', html: architecture, caption: 'Logical architecture of the home server.' }], base)}
+            ${media([
+              { type: 'html', label: 'Architecture', html: architecture, caption: 'Logical architecture of the home server.' },
+              { type: 'html', label: 'Dashboard', html: serverDashboard, caption: 'Illustrative dashboard with fictional service and storage data.' },
+              { type: 'html', label: 'Filmclub', html: filmclubPreview, caption: 'Filmclub page concept with fictional titles and screening times.' }
+            ], base)}
           </article>
 
           <article class="case case-split" id="divana-music" aria-labelledby="divana-music-title">
