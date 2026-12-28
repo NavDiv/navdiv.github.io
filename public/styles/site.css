@@ -380,7 +380,7 @@ main { margin-inline-start: var(--rail); }
 
 .divana-screenshot img { width: 100%; height: auto; }
 
-.accounting-copy > p:not(.project-type) { margin-top: 1.12rem; }
-.accounting-language { display: flex; gap: .3rem; margin-top: 1rem; }
+.accounting-demo { min-width: 0; }
+.accounting-language { display: flex; gap: .3rem; margin-bottom: .45rem; }
 .accounting-language button { padding: .3rem .6rem; border: 1px solid var(--line); background: transparent; color: var(--text); }
 .accounting-language button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }

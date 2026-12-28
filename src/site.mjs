@@ -25,10 +25,6 @@ const accounting = {
     dashboard: 'bookkeeping-dashboard-en.html', invoice: 'sample-invoice.html',
   },
   nl: {
-    title: 'Boekhoudworkflow', subtitle: 'Bedrijfsautomatisering met AI',
-    first: 'Ik bouwde deze boekhoudworkflow voor mijn dj- en lespraktijk. Met Google Sheets, Apps Script en een factuurgenerator in Node.js komen <strong>facturen, boekingen en bankimports</strong> samen.',
-    second: 'Een assistent kan factuurgegevens uit eerdere administratie en agenda-afspraken verzamelen. De workflow nummert de factuur, controleert of de boeking in balans is en <strong>zet een conceptmail in Gmail klaar ter controle</strong>.',
-    labels: ['Workflow', 'Overzicht', 'Balans', 'Winst & verlies', 'Voorbeeldfactuur'],
     heading: 'Van aanvraag tot controle',
     steps: [['Voorbereiden', 'Controleer data, tarieven en klantgegevens aan de hand van de administratie.'], ['Genereren', 'Maak de pdf, wijs een factuurnummer toe en voeg de boekingen toe.'], ['Controleren', 'Controleer de boekingen en lees de conceptmail na voordat je die verstuurt.']],
     dashboard: 'bookkeeping-dashboard.html', invoice: 'sample-invoice-nl.html',
@@ -36,10 +32,11 @@ const accounting = {
 };
 
 function accountingMedia(lang, base) {
-  const { labels, heading, steps, dashboard, invoice } = accounting[lang];
+  const { heading, steps, dashboard, invoice } = accounting[lang];
+  const { labels } = accounting.en;
   const frame = (label, src) => ({ type: 'html', label, html: `<iframe class="invoice-frame" title="${label}" src="${base}media/${src}" sandbox loading="lazy"></iframe>` });
   return media([
-    { type: 'html', label: labels[0], html: `<div class="accounting-workflow"><h4>${heading}</h4>
+    { type: 'html', label: labels[0], html: `<div class="accounting-workflow" lang="${lang}"><h4>${heading}</h4>
       <ol>${steps.map(([title, detail]) => `<li><strong>${title}</strong><span>${detail}</span></li>`).join('')}</ol></div>` },
     ...['overview', 'balance', 'profit'].map((view, index) => frame(labels[index + 1], `${dashboard}?v=4#${view}`)),
     frame(labels[4], `${invoice}?v=3`),
@@ -111,18 +108,18 @@ export function body(base) {
 
           <article class="case case-split" id="accounting-workflow" aria-labelledby="accounting-workflow-title">
             <div class="case-copy">
-              ${Object.entries(accounting).map(([lang, copy]) => `<div class="accounting-copy" lang="${lang}" data-accounting-language="${lang}" ${lang === 'nl' ? 'hidden' : ''}>
-                <h3 id="accounting-workflow-title${lang === 'nl' ? '-nl' : ''}">${copy.title}</h3>
-                <p class="project-type">${copy.subtitle}</p>
-                <p>${copy.first}</p>
-                <p>${copy.second}</p>
-              </div>`).join('')}
+              <h3 id="accounting-workflow-title">${accounting.en.title}</h3>
+              <p class="project-type">${accounting.en.subtitle}</p>
+              <p>${accounting.en.first}</p>
+              <p>${accounting.en.second}</p>
+            </div>
+            <div class="accounting-demo">
               <div class="accounting-language" role="group" aria-label="Accounting demo language" hidden>
                 <button type="button" lang="en" aria-label="English" aria-pressed="true" data-accounting-switch="en">EN</button>
                 <button type="button" lang="nl" aria-label="Nederlands" aria-pressed="false" data-accounting-switch="nl">NL</button>
               </div>
+              ${Object.keys(accounting).map((lang) => `<div data-accounting-language="${lang}" ${lang === 'nl' ? 'hidden' : ''}>${accountingMedia(lang, base)}</div>`).join('')}
             </div>
-            ${Object.keys(accounting).map((lang) => `<div lang="${lang}" data-accounting-language="${lang}" ${lang === 'nl' ? 'hidden' : ''}>${accountingMedia(lang, base)}</div>`).join('')}
           </article>
 
           <article class="case case-split reverse" id="home-server" aria-labelledby="home-server-title">
