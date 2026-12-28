@@ -65,3 +65,22 @@ if (rail && menuToggle && menu) {
   });
   narrow.addEventListener('change', () => setMenu(false));
 }
+
+const accounting = document.querySelector('#accounting-workflow');
+const languageSwitch = accounting?.querySelector('.accounting-language');
+if (languageSwitch) {
+  const buttons = [...languageSwitch.querySelectorAll('button')];
+  const panels = [...accounting.querySelectorAll('[data-accounting-language]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const language = button.dataset.accountingSwitch;
+      const activeTab = accounting.querySelector('[data-accounting-language]:not([hidden]) [data-media-index][aria-pressed="true"]');
+      const index = activeTab?.dataset.mediaIndex;
+      for (const panel of panels) panel.hidden = panel.dataset.accountingLanguage !== language;
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+      accounting.setAttribute('aria-labelledby', language === 'nl' ? 'accounting-workflow-title-nl' : 'accounting-workflow-title');
+      if (index !== undefined) accounting.querySelector(`[data-accounting-language="${language}"] [data-media-index="${index}"]`)?.click();
+    });
+  }
+  languageSwitch.hidden = false;
+}

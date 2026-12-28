@@ -14,14 +14,37 @@ const projects = [
 
 const sectionBar = (label, id) => `<div class="section-bar"><h2 id="${id}">${label}</h2></div>`;
 
-const accountingWorkflow = `<div class="accounting-workflow">
-  <h4>From request to review</h4>
-  <ol>
-    <li><strong>Prepare</strong><span>Check dates, rates and client details against existing records.</span></li>
-    <li><strong>Generate</strong><span>Build the PDF, assign an invoice number and add the ledger entries.</span></li>
-    <li><strong>Review</strong><span>Check the entries and review the prepared email before sending it.</span></li>
-  </ol>
-</div>`;
+const accounting = {
+  en: {
+    title: 'Accounting Workflow', subtitle: 'AI-assisted business automation',
+    first: 'I built this accounting workflow for my DJ and teaching business. It connects <strong>invoices, ledger entries and bank imports</strong> using Google Sheets, Apps Script and a Node.js invoice generator.',
+    second: 'An assistant can gather billing details from previous records and calendar entries. The workflow numbers the invoice, checks that the ledger entry balances and <strong>prepares a Gmail draft for my review</strong>.',
+    labels: ['Workflow', 'Overview', 'Balance sheet', 'Profit & loss', 'Sample invoice'],
+    heading: 'From request to review',
+    steps: [['Prepare', 'Check dates, rates and client details against existing records.'], ['Generate', 'Build the PDF, assign an invoice number and add the ledger entries.'], ['Review', 'Check the entries and review the prepared email before sending it.']],
+    dashboard: 'bookkeeping-dashboard-en.html', invoice: 'sample-invoice.html',
+  },
+  nl: {
+    title: 'Boekhoudworkflow', subtitle: 'Bedrijfsautomatisering met AI',
+    first: 'Ik bouwde deze boekhoudworkflow voor mijn dj- en lespraktijk. Met Google Sheets, Apps Script en een factuurgenerator in Node.js komen <strong>facturen, boekingen en bankimports</strong> samen.',
+    second: 'Een assistent kan factuurgegevens uit eerdere administratie en agenda-afspraken verzamelen. De workflow nummert de factuur, controleert of de boeking in balans is en <strong>zet een conceptmail in Gmail klaar ter controle</strong>.',
+    labels: ['Workflow', 'Overzicht', 'Balans', 'Winst & verlies', 'Voorbeeldfactuur'],
+    heading: 'Van aanvraag tot controle',
+    steps: [['Voorbereiden', 'Controleer data, tarieven en klantgegevens aan de hand van de administratie.'], ['Genereren', 'Maak de pdf, wijs een factuurnummer toe en voeg de boekingen toe.'], ['Controleren', 'Controleer de boekingen en lees de conceptmail na voordat je die verstuurt.']],
+    dashboard: 'bookkeeping-dashboard.html', invoice: 'sample-invoice-nl.html',
+  },
+};
+
+function accountingMedia(lang, base) {
+  const { labels, heading, steps, dashboard, invoice } = accounting[lang];
+  const frame = (label, src) => ({ type: 'html', label, html: `<iframe class="invoice-frame" title="${label}" src="${base}media/${src}" sandbox loading="lazy"></iframe>` });
+  return media([
+    { type: 'html', label: labels[0], html: `<div class="accounting-workflow"><h4>${heading}</h4>
+      <ol>${steps.map(([title, detail]) => `<li><strong>${title}</strong><span>${detail}</span></li>`).join('')}</ol></div>` },
+    ...['overview', 'balance', 'profit'].map((view, index) => frame(labels[index + 1], `${dashboard}?v=4#${view}`)),
+    frame(labels[4], `${invoice}?v=3`),
+  ], base);
+}
 
 const architecture = `<div class="architecture" aria-label="Home Server architecture">
   <div class="architecture-access">
@@ -88,18 +111,18 @@ export function body(base) {
 
           <article class="case case-split" id="accounting-workflow" aria-labelledby="accounting-workflow-title">
             <div class="case-copy">
-              <h3 id="accounting-workflow-title">Accounting Workflow</h3>
-              <p class="project-type">AI-assisted business automation</p>
-              <p>I built this accounting workflow for my DJ and teaching business. It connects <strong>invoices, ledger entries and bank imports</strong> using Google Sheets, Apps Script and a Node.js invoice generator.</p>
-              <p>An assistant can gather billing details from previous records and calendar entries. The workflow numbers the invoice, checks that the ledger entry balances and <strong>prepares a Gmail draft for my review</strong>.</p>
+              ${Object.entries(accounting).map(([lang, copy]) => `<div class="accounting-copy" lang="${lang}" data-accounting-language="${lang}" ${lang === 'nl' ? 'hidden' : ''}>
+                <h3 id="accounting-workflow-title${lang === 'nl' ? '-nl' : ''}">${copy.title}</h3>
+                <p class="project-type">${copy.subtitle}</p>
+                <p>${copy.first}</p>
+                <p>${copy.second}</p>
+              </div>`).join('')}
+              <div class="accounting-language" role="group" aria-label="Accounting demo language" hidden>
+                <button type="button" lang="en" aria-label="English" aria-pressed="true" data-accounting-switch="en">EN</button>
+                <button type="button" lang="nl" aria-label="Nederlands" aria-pressed="false" data-accounting-switch="nl">NL</button>
+              </div>
             </div>
-            ${media([
-              { type: 'html', label: 'Workflow', html: accountingWorkflow },
-              { type: 'html', label: 'Overzicht', html: `<iframe class="invoice-frame" title="Overzicht · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=3#overview" sandbox loading="lazy"></iframe>` },
-              { type: 'html', label: 'Balans', html: `<iframe class="invoice-frame" title="Balans · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=3#balance" sandbox loading="lazy"></iframe>` },
-              { type: 'html', label: 'Winst & verlies', html: `<iframe class="invoice-frame" title="Winst & verlies · fictional bookkeeping preview" src="${base}media/bookkeeping-dashboard.html?v=3#profit" sandbox loading="lazy"></iframe>` },
-              { type: 'html', label: 'Sample invoice', html: `<iframe class="invoice-frame" title="Sample invoice with fictional data" src="${base}media/sample-invoice.html?v=2" sandbox loading="lazy"></iframe>` }
-            ], base)}
+            ${Object.keys(accounting).map((lang) => `<div lang="${lang}" data-accounting-language="${lang}" ${lang === 'nl' ? 'hidden' : ''}>${accountingMedia(lang, base)}</div>`).join('')}
           </article>
 
           <article class="case case-split reverse" id="home-server" aria-labelledby="home-server-title">
